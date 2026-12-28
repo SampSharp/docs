@@ -17,9 +17,25 @@ Every build copies the server to `bin/openmp`. Running the project then starts t
 
 `dotnet run`, Visual Studio and Rider use this command without further setup. Visual Studio Code uses `.vscode/launch.json` and `.vscode/tasks.json` from the template instead. That `launch.json` contains the output folder (`bin/Debug/net10.0`) and the assembly name, so update it if you change either.
 
-The server is not listed on the public server list and runs your gamemode in the `Development` [environment](xref:configuration).
+The server only listens on `127.0.0.1` (port 7777), so [only your own computer can join](#letting-others-join). It is not listed on the public server list and runs your gamemode in the `Development` [environment](xref:configuration).
 
 Treat `bin/openmp` as disposable: everything the server writes there, such as bans, logs and script files, is gone when you delete `bin`.
+
+## Letting Others Join
+
+To join the server yourself, connect to `127.0.0.1:7777`. Because the server only listens on your own computer, Windows has no reason to ask you to allow it through the firewall.
+
+To let others join, for example from another computer on your network, listen on all addresses:
+
+```xml
+<PropertyGroup>
+    <OpenMpBind>0.0.0.0</OpenMpBind>
+</PropertyGroup>
+```
+
+Windows may then ask you to allow the server through the firewall. You also need this when the server runs in a container or in WSL and you join from outside of it.
+
+A `network.bind` in your own [`openmp/config.json`](#configuration) is used instead of the default. `OpenMpBind` takes precedence over both.
 
 ## Adding Your Own Files
 
@@ -37,7 +53,7 @@ MyFirstGameMode/
 
 ### Configuration
 
-Your own `openmp/config.json` replaces the default one. Include `announce` and `sampsharp.environment` to keep the default behaviour:
+Your own `openmp/config.json` replaces the default one. Include `announce` and `sampsharp.environment` to keep the default behaviour. The server still only listens on `127.0.0.1` unless you set `network.bind`:
 
 ```json
 {
@@ -132,7 +148,7 @@ You can run your gamemode on a server you installed yourself, for example becaus
    </Project>
    ```
 
-The server now runs where it is: nothing is copied to it, so the `openmp` folder and `OpenMpComponent` items are not used, and you manage its `config.json` and components yourself. The `.user` file holds a path on your machine, so do not commit it.
+The server now runs where it is: nothing is copied to it, so the `openmp` folder and `OpenMpComponent` items are not used, and you manage its `config.json` and components yourself. It listens on the address of its own `config.json`, unless you set `OpenMpBind`. The `.user` file holds a path on your machine, so do not commit it.
 
 > [!NOTE]
 > Visual Studio Code does not read this setting. Change `program` and `cwd` in `.vscode/launch.json` to your server as well.
@@ -145,5 +161,6 @@ To run a gamemode on a server without your project, such as in production, see <
 |---|---|---|
 | `OpenMpPlatform` | Property | `win-x64` (default on Windows), `win-x86` or `linux-x64` (default on Linux) |
 | `OpenMpServerDir` | Property | Folder of your own server, instead of the one from the package |
+| `OpenMpBind` | Property | Address the server listens on, `127.0.0.1` by default. With your own server it is only passed when you set it |
 | `OpenMpOverlayDir` | Property | Folder which is copied over the server, `openmp\` in your project by default. End it with a slash |
 | `OpenMpComponent` | Item | Extra component files to copy to the server |
