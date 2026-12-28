@@ -47,7 +47,7 @@ public class PlayerSystem : ISystem
 <div class="ss-card"><i class="bi bi-globe"></i><strong>The whole open.mp world</strong><span>Players, vehicles, NPCs, objects, pickups and text draws as typed C# APIs.</span></div>
 <div class="ss-card"><i class="bi bi-box-seam"></i><strong>NuGet ecosystem</strong><span>Use mature libraries for logging, databases, JSON and more.</span></div>
 <div class="ss-card"><i class="bi bi-bug"></i><strong>Debug from your IDE</strong><span>Set breakpoints in your game mode and step through it while the server runs.</span></div>
-<div class="ss-card"><i class="bi bi-pc-display"></i><strong>Windows and Linux</strong><span>Runs on 64-bit open.mp servers on both platforms.</span></div>
+<div class="ss-card"><i class="bi bi-pc-display"></i><strong>Windows and Linux</strong><span>Runs on 64-bit open.mp servers on both platforms, and on 32-bit servers on Windows.</span></div>
 </div>
 
 <h2 class="ss-title">Up and running in three steps</h2>

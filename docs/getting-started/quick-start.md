@@ -128,11 +128,26 @@ Your own `config.json` replaces the default one. Include these values to keep th
 }
 ```
 
+### Using the 32-bit Server
+
+On Windows your project can use the 32-bit (x86) server instead, for example because you depend on a component which only exists for 32-bit. Install the x86 [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and add this to your project file:
+
+```xml
+<PropertyGroup>
+    <OpenMpPlatform>win-x86</OpenMpPlatform>
+</PropertyGroup>
+```
+
+The next build puts the 32-bit server in `bin/openmp`.
+
+> [!IMPORTANT]
+> The C# debugger of Visual Studio Code cannot debug 32-bit processes, so `F5` does not work there with this server. `F5` in Visual Studio does. Otherwise use `dotnet run`, or debug on the default 64-bit server.
+
 ## Using Your Own Server
 
 You can run your gamemode on a server you installed yourself, for example because it has components you do not want in your project.
 
-1. Download the x64 server from the [download page](xref:download) and extract it anywhere (e.g., `C:\open.mp` or `~/open.mp`). SampSharp requires a **64-bit** server.
+1. Download the x64 server from the [download page](xref:download) and extract it anywhere (e.g., `C:\open.mp` or `~/open.mp`). For a 32-bit server on Windows, see the [download page](xref:download).
 2. Download the SampSharp component from the [download page](xref:download) and place it (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the server's `components` directory. Use the component of the same version as your `SampSharp.Sdk` package; older versions are on the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases).
 3. Create a file named `MyFirstGameMode.csproj.user` next to your project file, with the path to your server:
 
