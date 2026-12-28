@@ -132,8 +132,8 @@ Your own `config.json` replaces the default one. Include these values to keep th
 
 You can run your gamemode on a server you installed yourself, for example because it has components you do not want in your project.
 
-1. Download the x64 build from the [SampSharp open.mp x64 releases page](https://github.com/SampSharp/openmultiplayer-x64-builds/releases) and extract it anywhere (e.g., `C:\open.mp` or `~/open.mp`). SampSharp requires a **64-bit** server.
-2. Download the SampSharp component from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases) and place it (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the server's `components` directory. Use the component of the same version as your `SampSharp.Sdk` package.
+1. Download the x64 server from the [download page](xref:download) and extract it anywhere (e.g., `C:\open.mp` or `~/open.mp`). SampSharp requires a **64-bit** server.
+2. Download the SampSharp component from the [download page](xref:download) and place it (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the server's `components` directory. Use the component of the same version as your `SampSharp.Sdk` package; older versions are on the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases).
 3. Create a file named `MyFirstGameMode.csproj.user` next to your project file, with the path to your server:
 
    ```xml
