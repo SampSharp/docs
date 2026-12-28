@@ -14,6 +14,7 @@ To create (spawn) a vehicle in the world, use the `IWorldService.CreateVehicle` 
 **Example: Spawning a vehicle**
 
 ```csharp
+[Event]
 public void OnGameModeInit(IWorldService worldService)
 {
     var vehicle = worldService.CreateVehicle(

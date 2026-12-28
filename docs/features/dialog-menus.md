@@ -395,7 +395,7 @@ public class MenuEventSystem : ISystem
     [Event]
     public void OnPlayerExitedMenu(Player player)
     {
-        // Player pressed Escape to close the menu
+        // Player closed the menu without selecting a row
         player.SendClientMessage("Menu closed.");
     }
 }

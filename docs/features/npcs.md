@@ -40,6 +40,9 @@ Like other entities, NPCs accept a `parent` argument so they can be cleaned up b
 
 ## Moving an NPC
 
+> [!NOTE]
+> The NPC enums, such as `NPCMoveType` and `EntityCheckType`, live in the `SampSharp.OpenMp.Core.Api` namespace, which `SampSharp.Sdk` does not import globally. Add `using SampSharp.OpenMp.Core.Api;` to files that use them.
+
 The <xref:SampSharp.Entities.SAMP.Npc> component exposes several ways to drive movement, each picking a different trade-off between simplicity and control:
 
 ```csharp
@@ -157,7 +160,7 @@ public class NpcEventSystem : ISystem
     public void OnNPCSpawn(Npc npc) { /* ... */ }
 
     [Event]
-    public void OnNPCDeath(Npc npc, Player killer, int reason) { /* ... */ }
+    public void OnNPCDeath(Npc npc, Player killer, Weapon reason) { /* ... */ }
 
     [Event]
     public void OnNPCFinishMove(Npc npc) { /* arrived at MoveTo target */ }

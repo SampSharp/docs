@@ -19,7 +19,7 @@ Before you begin, you'll need:
 
 # [Visual Studio](#tab/visualstudio)
 
-Install [Visual Studio](https://visualstudio.microsoft.com/) with the `.NET desktop development` workload:
+Install [Visual Studio](https://visualstudio.microsoft.com/) 2026 or later with the `.NET desktop development` workload:
 1. Download and run the Visual Studio installer
 2. Select the `.NET desktop development` workload during installation
 3. Complete the installation
@@ -41,9 +41,9 @@ SampSharp requires a **64-bit version** of open.mp because the .NET runtime runs
 
 1. Download the x64 build from the [SampSharp open.mp x64 releases page](https://github.com/SampSharp/openmultiplayer-x64-builds/releases) and extract it anywhere on your system (e.g., `C:\open.mp` or `~/open.mp`).
 
-2. Download the SampSharp component from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases) and extract it into the `components` directory of your open.mp server installation.
+2. Download the SampSharp component from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases) and place the component file (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the `components` directory of your open.mp server installation. If a release offers separate `windows-x64` and `linux-x64` zips, pick the one for your platform.
 
-3. **Verify the install.** Run `omp-server.exe` once from the open.mp directory and check the startup output for a line like `Successfully loaded component SampSharp (0.11.0.0)`. If SampSharp is missing from the loaded components list, the component files are not in the right place. You may see errors about `runtimeconfig.json` at the bottom of the log — those are expected at this stage since no gamemode has been built or wired up yet. Stop the server with `Ctrl+C` once verified.
+3. **Verify the install.** Run `omp-server.exe` (`./omp-server` on Linux) once from the open.mp directory and check the startup output for a line like `Successfully loaded component SampSharp (1.0.0.x)`. If SampSharp is missing from the loaded components list, the component files are not in the right place. You may see errors about `runtimeconfig.json` at the bottom of the log — those are expected at this stage since no gamemode has been built or wired up yet. Stop the server with `Ctrl+C` once verified.
 
 ## Creating Your First Project
 

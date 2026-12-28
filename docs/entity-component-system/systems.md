@@ -85,7 +85,7 @@ public class Startup : IEcsStartup
             .DisableDefaultSystemsLoading();
     }
 
-    public void ConfigureServices(IServiceCollection services)
+    public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
     {
         services.AddSystem<MyFirstSystem>();
     }
