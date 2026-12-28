@@ -49,7 +49,7 @@ To run SampSharp on your own server, download these two and follow the [installa
 > [!IMPORTANT]
 > The component and your gamemode must match. Use the component from the same release as the `SampSharp.Sdk` package your gamemode references. If they differ, see <xref:version-mismatch>.
 
-To run your gamemode on this server from your IDE while developing, see [Using Your Own Server](xref:quick-start#using-your-own-server).
+To run your gamemode on this server from your IDE while developing, see [Using Your Own Server](xref:development-server#using-your-own-server). To run it in a Docker container, see <xref:deployment#with-docker>.
 
 ## 32-bit Windows
 

@@ -1,6 +1,8 @@
 items:
 - name: Getting Started
 - href: getting-started/quick-start.md
+- href: getting-started/sampsharp-sdk.md
+- href: getting-started/development-server.md
 - href: entity-component-system/overview.md
   name: Entity-Component-System
 - href: entity-component-system/entities-components.md

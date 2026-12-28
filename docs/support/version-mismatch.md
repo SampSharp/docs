@@ -50,7 +50,7 @@ Rebuild your gamemode afterwards. If you deploy it to a server, publish it again
 
 How to update it depends on where your server comes from:
 
-- **The server which comes with your project** (in `bin/openmp`, see <xref:quick-start>): the component is part of the package, so it follows your `SampSharp.Sdk` version. If you placed your own `SampSharp.dll` or `SampSharp.so` in the `openmp/components` folder of your project, delete it, then rebuild.
+- **The server which comes with your project** (in `bin/openmp`, see <xref:development-server>): the component is part of the package, so it follows your `SampSharp.Sdk` version. If you placed your own `SampSharp.dll` or `SampSharp.so` in the `openmp/components` folder of your project, delete it, then rebuild.
 - **Your own server**: stop the server, then replace `SampSharp.dll` or `SampSharp.so` in its `components` directory with the one from the release.
 - **The Docker image** (`ghcr.io/ikkentim/sampsharp`): use the tag of the same version as your `SampSharp.Sdk` package.
 

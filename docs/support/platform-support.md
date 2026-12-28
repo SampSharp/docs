@@ -61,7 +61,7 @@ SampSharp v1.x was created to overcome fundamental limitations in the legacy cod
 
 ## 32-bit Windows
 
-SampSharp v1.x runs on the 32-bit (x86) open.mp server on Windows. 64-bit is the default and the recommended platform. On 32-bit, the C# debugger of Visual Studio Code cannot debug your gamemode; Visual Studio can. See <xref:quick-start#using-the-32-bit-server>.
+SampSharp v1.x runs on the 32-bit (x86) open.mp server on Windows. 64-bit is the default and the recommended platform. On 32-bit, the C# debugger of Visual Studio Code cannot debug your gamemode; Visual Studio can. See <xref:development-server#using-the-32-bit-server>.
 
 ## 32-bit Linux
 

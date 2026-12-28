@@ -99,72 +99,7 @@ The server starts with your gamemode loaded. Connect to it with your open.mp cli
 
 ## The Development Server
 
-When you build your project, the server is put in `bin/openmp`. It is not listed on the public server list and runs your gamemode in the `Development` [environment](xref:configuration).
-
-Treat `bin/openmp` as disposable: everything the server writes there, such as bans and script files, is gone when you delete `bin`.
-
-### Adding Configuration, Components and Script Files
-
-Create a folder named `openmp` in your project. Its contents are copied over the server on every build, so it follows the layout of a server folder:
-
-```text
-MyFirstGameMode/
-├── openmp/
-│   ├── config.json
-│   ├── components/
-│   └── scriptfiles/
-├── MyFirstGameMode.csproj
-└── Startup.cs
-```
-
-Your own `config.json` replaces the default one. Include these values to keep the default behaviour:
-
-```json
-{
-    "announce": false,
-    "sampsharp": {
-        "environment": "Development"
-    }
-}
-```
-
-### Using the 32-bit Server
-
-On Windows your project can use the 32-bit (x86) server instead, for example because you depend on a component which only exists for 32-bit. Install the x86 [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and add this to your project file:
-
-```xml
-<PropertyGroup>
-    <OpenMpPlatform>win-x86</OpenMpPlatform>
-</PropertyGroup>
-```
-
-The next build puts the 32-bit server in `bin/openmp`.
-
-> [!IMPORTANT]
-> The C# debugger of Visual Studio Code cannot debug 32-bit processes, so `F5` does not work there with this server. `F5` in Visual Studio does. Otherwise use `dotnet run`, or debug on the default 64-bit server.
-
-## Using Your Own Server
-
-You can run your gamemode on a server you installed yourself, for example because it has components you do not want in your project.
-
-1. Download the x64 server from the [download page](xref:download) and extract it anywhere (e.g., `C:\open.mp` or `~/open.mp`). For a 32-bit server on Windows, see the [download page](xref:download).
-2. Download the SampSharp component from the [download page](xref:download) and place it (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the server's `components` directory. Use the component of the same version as your `SampSharp.Sdk` package; older versions are on the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases).
-3. Create a file named `MyFirstGameMode.csproj.user` next to your project file, with the path to your server:
-
-   ```xml
-   <Project>
-       <PropertyGroup>
-           <OpenMpServerDir>C:\open.mp</OpenMpServerDir>
-       </PropertyGroup>
-   </Project>
-   ```
-
-The server now runs where it is: nothing is copied to it, and you manage its `config.json` yourself. The `.user` file holds a path on your machine, so do not commit it.
-
-> [!NOTE]
-> Visual Studio Code does not read this setting. Change `program` and `cwd` in `.vscode/launch.json` to your server as well.
-
-To run a gamemode on a server without your project, such as in production, install the component as in step 2, put the output of `dotnet publish` in the server's `gamemode` directory and set `sampsharp.assembly` in `config.json` to the name of your project.
+The server which starts is part of the `SampSharp.Sdk` package, see <xref:sampsharp-sdk>. To change its configuration, add components, use hot reload or the 32-bit server, or run your gamemode on a server of your own, see <xref:development-server>. To put your gamemode on a server for players, see <xref:deployment>.
 
 ## Upgrading an Existing Project
 

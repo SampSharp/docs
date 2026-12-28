@@ -12,6 +12,30 @@ SampSharp exposes two ways to read configuration values:
 
 Both are registered automatically and available through [dependency injection](xref:systems#dependency-injection). Use `IConfigService` when you specifically need open.mp's typed accessors; use `IConfiguration` for everything else, especially when binding settings to your own classes via the options pattern.
 
+## SampSharp settings
+
+The SampSharp component and libraries read these settings from the `sampsharp` section of `config.json`:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `sampsharp.directory` | `gamemode` | Folder of your published gamemode, relative to the server folder |
+| `sampsharp.assembly` | `GameMode` | Name of your gamemode assembly, without `.dll` |
+| `sampsharp.environment` | not set | [Environment](#environments) of your gamemode |
+| `sampsharp.disable_crash_handler` | `false` | Turns off the crash handler of the component. On Windows it logs a crash of the server and writes a `.dmp` file; on Linux it does nothing |
+| `sampsharp.entry_point_type` | `SampSharp.Entrypoint` | Type which the component calls. Only change this if you write the entry point yourself |
+| `sampsharp.entry_point_method` | `Initialize` | Method which the component calls on that type |
+
+```json
+{
+    "sampsharp": {
+        "directory": "gamemode",
+        "assembly": "MyFirstGameMode"
+    }
+}
+```
+
+You can also pass a setting on the command line of the server: `omp-server -c "sampsharp.assembly=MyFirstGameMode"`.
+
 ## IConfigService — typed open.mp config
 
 `IConfigService` wraps open.mp's native config API. Each getter is type-checked: if the key is missing or holds a different type, the call returns `null` (or, for `GetStrings`, an empty array).
@@ -81,7 +105,7 @@ Without any of these, the environment is `Production`.
 
 For example, to switch between local and production settings, add `appsettings.Development.json` and `appsettings.Production.json` next to your gamemode assembly, then set `sampsharp.environment` to `Development` or `Production` in `config.json` (or set the `DOTNET_ENVIRONMENT` environment variable when launching the server).
 
-The [server which comes with your project](xref:quick-start#the-development-server) sets `sampsharp.environment` to `Development`. That takes precedence over the environment variables, so to run it in another environment, add your own `config.json` to the `openmp` folder of your project.
+The [server which comes with your project](xref:development-server) sets `sampsharp.environment` to `Development`. That takes precedence over the environment variables, so to run it in another environment, add your own `config.json` to the `openmp` folder of your project.
 
 The `appsettings` files have to end up next to your gamemode assembly. Add this to your project file to copy them when you build or publish:
 
