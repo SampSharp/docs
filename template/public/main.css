@@ -538,3 +538,56 @@ article h2.ss-title .anchorjs-link {
     font-size: 0.78rem;
   }
 }
+
+/* Download page */
+.ss-download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ss-download {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+article .ss-download h2 {
+  margin-top: 0;
+  border: 0;
+  padding: 0;
+  font-size: 1.35rem;
+}
+
+.ss-download-version {
+  font-weight: 600;
+}
+
+.ss-download .ss-actions {
+  margin-bottom: 1rem;
+}
+
+/* The display rule of .ss-actions would otherwise show hidden buttons */
+.ss-download [hidden] {
+  display: none;
+}
+
+.ss-download-note {
+  color: var(--bs-secondary-color);
+  font-size: 0.93rem;
+}
+
+.ss-download > p:last-child {
+  margin: auto 0 0;
+}
+
+@media (max-width: 575.98px) {
+  .ss-download .ss-actions {
+    align-self: stretch;
+  }
+}
