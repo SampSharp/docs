@@ -40,6 +40,15 @@ To run SampSharp on your own server you need two things: a **64-bit** open.mp se
 
 ## Installing
 
-The server also needs the 64-bit [.NET runtime](https://dotnet.microsoft.com/download/dotnet) your gamemode targets. Use the component of the same release as the `SampSharp.Sdk` package of your gamemode, see <xref:version-mismatch>. For the full steps, see [Using Your Own Server](xref:quick-start#using-your-own-server).
+1. Extract the open.mp server to a folder of your choice.
+2. Copy `SampSharp.dll` (Windows) or `SampSharp.so` (Linux) into the server's `components` folder.
+3. Install the 64-bit [.NET runtime](https://dotnet.microsoft.com/download/dotnet) on the machine which runs the server. Pick the version your gamemode targets, which is .NET 10 for a new project.
+4. Publish your gamemode with `dotnet publish` and copy the output to the server's `gamemode` folder.
+5. In the server's `config.json`, set `sampsharp.assembly` to the name of your project.
+
+> [!IMPORTANT]
+> The component and your gamemode must match. Use the component from the same release as the `SampSharp.Sdk` package your gamemode references. If they differ, see <xref:version-mismatch>.
+
+To run your gamemode on this server from your IDE while developing, see [Using Your Own Server](xref:quick-start#using-your-own-server).
 
 <script src="/assets/download.js" defer></script>
