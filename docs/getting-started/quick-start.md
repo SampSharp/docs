@@ -12,8 +12,9 @@ Welcome to SampSharp! This guide will help you create and run your first gamemod
 Before you begin, you'll need:
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet) or later
-- open.mp server with SampSharp component (see [Setting Up open.mp Server](#setting-up-openmp-server))
 - A basic understanding of C# and object-oriented programming
+
+You do not need to install an open.mp server: your project downloads one, together with the SampSharp component, as a NuGet package.
 
 ### Choose Your IDE
 
@@ -33,17 +34,15 @@ Install [Visual Studio Code](https://code.visualstudio.com/) and the required ex
 - [C#](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp)
 - [C# DevKit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
 
+# [JetBrains Rider](#tab/rider)
+
+Install [JetBrains Rider](https://www.jetbrains.com/rider/).
+
+# [Command line](#tab/cli)
+
+The .NET SDK is all you need. Use any editor you like.
+
 ---
-
-## Setting Up open.mp Server
-
-SampSharp requires a **64-bit version** of open.mp because the .NET runtime runs as x64.
-
-1. Download the x64 build from the [SampSharp open.mp x64 releases page](https://github.com/SampSharp/openmultiplayer-x64-builds/releases) and extract it anywhere on your system (e.g., `C:\open.mp` or `~/open.mp`).
-
-2. Download the SampSharp component from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases) and place the component file (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the `components` directory of your open.mp server installation. Releases come as separate `windows-x64` and `linux-x64` zips; pick the one for your platform.
-
-3. **Verify the install.** Run `omp-server.exe` (`./omp-server` on Linux) once from the open.mp directory and check the startup output for a line like `Successfully loaded component SampSharp (1.0.0.x)`. If SampSharp is missing from the loaded components list, the component files are not in the right place. You may see errors about `runtimeconfig.json` at the bottom of the log — those are expected at this stage since no gamemode has been built or wired up yet. Stop the server with `Ctrl+C` once verified.
 
 ## Creating Your First Project
 
@@ -58,10 +57,11 @@ dotnet new sampsharp -n MyFirstGameMode
 cd MyFirstGameMode
 ```
 
-The template automatically creates:
+The template creates:
 - A configured `Startup.cs` class with the ECS framework initialized
 - A sample `MyFirstSystem.cs` system with example events and commands
 - A `.csproj` file with the necessary SampSharp NuGet package references
+- `.vscode/launch.json` and `.vscode/tasks.json` for running from Visual Studio Code
 
 **Startup.cs** implements `IEcsStartup` to configure the ECS framework, logging, and middleware.
 
@@ -69,44 +69,94 @@ The template automatically creates:
 
 ## Running Your Gamemode
 
-### Configure Your IDE
-
 # [Visual Studio](#tab/visualstudio)
 
 1. Open the project in Visual Studio.
-2. Press `F5` or go to **Debug** > **Start Debugging** to launch the project with the debugger attached.
+2. Press `F5` or go to **Debug** > **Start Debugging**.
 
 # [Visual Studio Code](#tab/vscode)
 
-Create a `.vscode/launch.json` file in your project root:
-```json
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "SampSharp Gamemode",
-            "type": "dotnet",
-            "request": "launch",
-            "projectPath": "${workspaceFolder}/MyFirstGameMode.csproj"
-        }
-    ]
-}
+1. Open the project folder in Visual Studio Code.
+2. Press `F5`. The project is built and the server starts with the debugger attached.
+
+# [JetBrains Rider](#tab/rider)
+
+1. Open the project in Rider.
+2. Select **Debug**. **Run** also starts the server, but breakpoints are not hit.
+
+# [Command line](#tab/cli)
+
+```bash
+dotnet run
 ```
-Update the `projectPath` to match your project's `.csproj` file location.
 
 ---
 
-### Launch Steps
+The server starts with your gamemode loaded. Connect to it with your open.mp client at `localhost:7777` and stop it with `Ctrl+C` or with your IDE's stop button.
 
-The first launch is a one-time setup. The gamemode application starts on its own, detects it is not running inside an open.mp server, and helps you wire up a launch profile that starts the server with your gamemode loaded. Every launch after that reuses the profile.
+> [!NOTE]
+> On Linux, use `dotnet run`.
 
-1. **First Launch**: Start the debugger with your launch configuration. The gamemode application starts in isolation, prints a setup banner, and prompts you to enter the path to your open.mp server directory.
-2. **Enter Path**: Provide the full path to your open.mp installation (e.g., `C:\open.mp` or `/home/user/open.mp`).
-3. **Profile Generated**: A `Properties/launchSettings.json` file is written with an `open.mp` profile pointing at `omp-server.exe`, and the gamemode exits.
-4. **Second Launch**: Start the debugger again. Your IDE uses the `open.mp` profile to launch the server, which loads the gamemode and attaches the debugger.
+## The Development Server
 
-> [!TIP]
-> `Properties/launchSettings.json` is a standard .NET launch profile file. It hardcodes the path to *your* open.mp install, so add it to `.gitignore` rather than committing it — teammates can regenerate their own profile on first launch.
+When you build your project, the server is put in `bin/openmp`. It is not listed on the public server list and runs your gamemode in the `Development` [environment](xref:configuration).
+
+Treat `bin/openmp` as disposable: everything the server writes there, such as bans and script files, is gone when you delete `bin`.
+
+### Adding Configuration, Components and Script Files
+
+Create a folder named `openmp` in your project. Its contents are copied over the server on every build, so it follows the layout of a server folder:
+
+```text
+MyFirstGameMode/
+├── openmp/
+│   ├── config.json
+│   ├── components/
+│   └── scriptfiles/
+├── MyFirstGameMode.csproj
+└── Startup.cs
+```
+
+Your own `config.json` replaces the default one. Include these values to keep the default behaviour:
+
+```json
+{
+    "announce": false,
+    "sampsharp": {
+        "environment": "Development"
+    }
+}
+```
+
+## Using Your Own Server
+
+You can run your gamemode on a server you installed yourself, for example because it has components you do not want in your project.
+
+1. Download the x64 build from the [SampSharp open.mp x64 releases page](https://github.com/SampSharp/openmultiplayer-x64-builds/releases) and extract it anywhere (e.g., `C:\open.mp` or `~/open.mp`). SampSharp requires a **64-bit** server.
+2. Download the SampSharp component from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases) and place it (`SampSharp.dll` on Windows, `SampSharp.so` on Linux) in the server's `components` directory. Use the component of the same version as your `SampSharp.Sdk` package.
+3. Create a file named `MyFirstGameMode.csproj.user` next to your project file, with the path to your server:
+
+   ```xml
+   <Project>
+       <PropertyGroup>
+           <OpenMpServerDir>C:\open.mp</OpenMpServerDir>
+       </PropertyGroup>
+   </Project>
+   ```
+
+The server now runs where it is: nothing is copied to it, and you manage its `config.json` yourself. The `.user` file holds a path on your machine, so do not commit it.
+
+> [!NOTE]
+> Visual Studio Code does not read this setting. Change `program` and `cwd` in `.vscode/launch.json` to your server as well.
+
+To run a gamemode on a server without your project, such as in production, install the component as in step 2, put the output of `dotnet publish` in the server's `gamemode` directory and set `sampsharp.assembly` in `config.json` to the name of your project.
+
+## Upgrading an Existing Project
+
+If you set up your project before the server came with it:
+
+- Delete the `open.mp` profile from `Properties/launchSettings.json`, or the whole file if it has no other profiles. A launch profile takes precedence over the bundled server.
+- For Visual Studio Code, replace `.vscode/launch.json` and add `.vscode/tasks.json` with those of a new project created from the template.
 
 ## Next Steps
 
