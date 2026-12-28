@@ -141,7 +141,7 @@ On Windows your project can use the 32-bit (x86) server instead, for example bec
 The next build puts the 32-bit server in `bin/openmp`.
 
 > [!IMPORTANT]
-> The C# debugger of Visual Studio Code cannot debug 32-bit processes, so `F5` does not work there with this server. Use `dotnet run`, or debug on the default 64-bit server.
+> The C# debugger of Visual Studio Code cannot debug 32-bit processes, so `F5` does not work there with this server. `F5` in Visual Studio does. Otherwise use `dotnet run`, or debug on the default 64-bit server.
 
 ## Using Your Own Server
 
