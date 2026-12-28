@@ -7,7 +7,7 @@ uid: platform-support
 
 SampSharp comes in two versions, each designed for different server platforms and with different capabilities:
 
-- **SampSharp v1.x (for open.mp)** — A modern rewrite built from the ground up for the open.mp server. It embraces current .NET technologies, requires 64-bit architecture, and introduces a powerful ECS (Entity Component System) framework alongside the traditional gamemode framework.
+- **SampSharp v1.x (for open.mp)** — A modern rewrite built from the ground up for the open.mp server. It embraces current .NET technologies, requires 64-bit architecture, and is built around a powerful ECS (Entity Component System) framework. The traditional gamemode framework of v0.x is not part of v1.x.
 
 - **SampSharp v0.x (Legacy)** — The original implementation targeting SA-MP servers. While it continues to receive maintenance and bug fixes, it is no longer the primary development focus and has inherent architectural limitations.
 

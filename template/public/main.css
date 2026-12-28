@@ -1,3 +1,244 @@
+/* SampSharp theme on top of the DocFX "modern" template. */
+
+:root,
+[data-bs-theme="light"] {
+  --ss-accent: #b30000;
+  --ss-accent-hover: #800000;
+  --ss-accent-rgb: 179, 0, 0;
+  --ss-surface: #f7f7f8;
+  --ss-border: #e4e4e7;
+  --bs-primary: #b30000;
+  --bs-primary-rgb: 179, 0, 0;
+  --bs-link-color: #b30000;
+  --bs-link-color-rgb: 179, 0, 0;
+  --bs-link-hover-color: #800000;
+  --bs-link-hover-color-rgb: 128, 0, 0;
+}
+
+[data-bs-theme="dark"] {
+  --ss-accent: #ff6b6b;
+  --ss-accent-hover: #ff9a9a;
+  --ss-accent-rgb: 255, 107, 107;
+  --ss-surface: #1b1e22;
+  --ss-border: #343a40;
+  --bs-primary: #ff6b6b;
+  --bs-primary-rgb: 255, 107, 107;
+  --bs-link-color: #ff7b7b;
+  --bs-link-color-rgb: 255, 123, 123;
+  --bs-link-hover-color: #ffa8a8;
+  --bs-link-hover-color-rgb: 255, 168, 168;
+}
+
+/* Header */
 #logo {
-    height: 50px;
+  height: 34px;
+  width: 34px;
+}
+
+header.border-bottom {
+  border-top: 3px solid var(--ss-accent);
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--ss-accent);
+}
+
+/* Article typography */
+article {
+  line-height: 1.65;
+}
+
+article a {
+  text-decoration: none;
+}
+
+article a:hover {
+  text-decoration: underline;
+}
+
+article h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+article h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ss-border);
+}
+
+article h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+}
+
+article h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+}
+
+/* Code */
+article pre {
+  border: 1px solid var(--ss-border);
+  border-radius: 8px;
+}
+
+article :not(pre) > code {
+  color: inherit;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 5px;
+  padding: 0.08em 0.35em;
+}
+
+article a > code {
+  color: var(--bs-link-color);
+}
+
+/* Tables */
+article table.table {
+  font-size: 0.94rem;
+}
+
+article table.table th {
+  background: var(--ss-surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+article table.table th,
+article table.table td {
+  border-color: var(--ss-border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+
+/* Callouts */
+article .alert {
+  border-width: 0 0 0 4px;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+}
+
+article .alert h5 {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+article .alert p:last-child {
+  margin-bottom: 0;
+}
+
+/* Side navigation */
+.toc li.active > a {
+  color: var(--ss-accent);
+  font-weight: 600;
+}
+
+.affix li.active > a,
+.affix a:hover {
+  color: var(--ss-accent);
+}
+
+/* Home page */
+.ss-hero {
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+}
+
+.ss-hero img {
+  width: 112px;
+  height: 112px;
+}
+
+article .ss-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin: 0.5rem 0;
+}
+
+.ss-hero p {
+  font-size: 1.15rem;
+  color: var(--bs-secondary-color);
+  max-width: 38rem;
+  margin: 0 auto 1.5rem;
+}
+
+.ss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+article a.ss-button {
+  border: 1px solid var(--ss-border);
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+article a.ss-button:hover {
+  border-color: var(--ss-accent);
+  text-decoration: none;
+}
+
+article a.ss-button-primary {
+  background: #b30000;
+  border-color: #b30000;
+  color: #fff;
+}
+
+article a.ss-button-primary:hover {
+  background: #8f0000;
+  color: #fff;
+}
+
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ss-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.ss-card strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
+}
+
+.ss-card span {
+  color: var(--bs-secondary-color);
+  font-size: 0.93rem;
+}
+
+article a.ss-card {
+  display: block;
+  color: var(--bs-body-color);
+  transition: border-color 0.15s ease;
+}
+
+article a.ss-card:hover {
+  border-color: var(--ss-accent);
+  text-decoration: none;
+}
+
+.ss-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
 }

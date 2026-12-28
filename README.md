@@ -20,16 +20,22 @@ This repository contains the source files for the SampSharp documentation. The s
    dotnet tool install -g docfx
    ```
 
-2. Build the SampSharp component:
+2. Fetch the SampSharp sources (used to generate the API reference):
 
    ```bash
-   cd sampsharp-src && ./build.sh component
+   git submodule update --init
    ```
 
-3. Start the development server:
+3. Build the SampSharp libraries (use `build.cmd` on Windows):
 
    ```bash
-   docfx --serve
+   cd sampsharp-src && ./build.sh libraries && cd ..
+   ```
+
+4. Build and serve the site:
+
+   ```bash
+   docfx docfx.json --serve
    ```
 
    The site will be available at `http://localhost:8080/`
@@ -43,7 +49,7 @@ All documentation is written in Markdown in the `docs/` folder. For Markdown syn
 #### Adding a New Page
 
 1. Create a new `.md` file in the appropriate folder under `docs/`:
-   - `docs/core-concepts/` - ECS concepts and architecture fundamentals
+   - `docs/entity-component-system/` - ECS concepts and architecture fundamentals
    - `docs/features/` - Feature-specific guides
    - `docs/reference/` - Reference material
    - `docs/support/` - Support content (troubleshooting, migration guides)
@@ -64,14 +70,17 @@ All documentation is written in Markdown in the `docs/` folder. For Markdown syn
 #### Documentation Structure
 
 ```
+index.md                        # Home page
 docs/
-├── index.md                    # Home page (redirects to quick-start)
-├── quick-start.md              # Quick Start guide
-├── getting-started.md          # Redirect stub for legacy URL
-├── core-concepts/              # ECS pages (linked directly from root TOC)
-│   ├── index.md                # Entity-Component-System overview
+├── getting-started/
+│   └── quick-start.md
+├── entity-component-system/    # ECS pages (linked directly from docs/toc.yml)
+│   ├── overview.md
 │   └── ...
-├── features/                  # Feature pages (linked directly from root TOC)
+├── host-configuration/         # Startup, configuration and logging
+│   ├── toc.yml
+│   └── ...
+├── features/                   # Feature pages (linked directly from docs/toc.yml)
 │   └── ...
 ├── reference/
 │   ├── toc.yml                 # Reference table of contents

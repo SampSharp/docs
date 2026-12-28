@@ -76,10 +76,10 @@ The host builder supports the following configuration:
 `UseEntities()` returns the host builder, which can then be extended by feature modules. SampSharp ships with one for the [command system](xref:commands):
 
 ```csharp
-context.UseEntities()
-    .UsePlayerCommands()                              // player /commands only
-    .UseConsoleCommands()                             // server console commands only
-    .UseCommands();                                   // shortcut for both
+// Pick one of these:
+context.UseEntities().UseCommands();          // player and console commands
+context.UseEntities().UsePlayerCommands();    // player /commands only
+context.UseEntities().UseConsoleCommands();   // server console commands only
 ```
 
 Each `UseXxx` extension is responsible for registering its own services and pre-launch work against the host builder, so you don't have to know the internals — just opt in to what your gamemode needs.
@@ -147,6 +147,6 @@ When you call `UseEntities()`, SampSharp automatically registers a baseline of s
 - **SAMP services** — <xref:SampSharp.Entities.SAMP.IWorldService>, <xref:SampSharp.Entities.SAMP.IServerService>, <xref:SampSharp.Entities.SAMP.IDialogService>, <xref:SampSharp.Entities.SAMP.INpcService>, plus all the open.mp event handlers that translate native callbacks into SampSharp events.
 - **Logging** — `ILogger<T>` backed by open.mp's console logger. See [Logging](xref:logging).
 - **Configuration** — an `IConfiguration` populated from the open.mp config, environment variables, and `appsettings.json`. See [Configuration](xref:configuration).
-- **Auto-discovered systems** — every public `ISystem` type in the entry assembly, unless you call `DisableDefaultSystemsLoading()`.
+- **Auto-discovered systems** — every `ISystem` type in the entry assembly, unless you call `DisableDefaultSystemsLoading()`.
 
 Feature modules (like `UseCommands`) layer on top of this baseline.

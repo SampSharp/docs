@@ -262,13 +262,14 @@ public class AccountSystem : ISystem
 }
 ```
 
-A handler can also receive a custom component directly as a parameter — the event dispatcher resolves it from the player's entity and skips the handler when the component is missing:
+A handler can also declare one of your components *in place of* `Player`. The event dispatcher resolves it from the player's entity and skips the handler when the component is missing:
 
 ```csharp
 [Event]
-public void OnPlayerText(Player player, string message, Account account)
+public void OnPlayerText(Account account, string message)
 {
     // Runs only for players that have an Account component attached.
+    var player = account.GetComponent<Player>();
     account.Level++;
 }
 ```

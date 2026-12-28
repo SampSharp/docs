@@ -26,12 +26,15 @@ public class PlayerSystem : ISystem
     }
 
     [Event]
-    public void OnPlayerDisconnect(Player player)
+    public void OnPlayerDisconnect(Player player, DisconnectReason reason)
     {
-        Console.WriteLine($"{player.Name} disconnected.");
+        Console.WriteLine($"{player.Name} disconnected ({reason}).");
     }
 }
 ```
+
+> [!IMPORTANT]
+> A handler must declare **every** parameter of the event, in the order the event passes them. A handler with more or fewer event parameters is not called, and SampSharp logs an "argument count mismatch" error. Only services (see below) can be added freely. The <xref:built-in-events> page lists the parameters of every event.
 
 ### Custom Event Names
 
@@ -178,7 +181,7 @@ public class MyMiddleware
     public object? Invoke(EventContext context)
     {
         // Do something before the event handlers
-        Console.WriteLine($"Event: {context.EventName}");
+        Console.WriteLine($"Event: {context.Name}");
 
         var result = _next(context);
 

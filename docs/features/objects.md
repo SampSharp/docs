@@ -70,7 +70,7 @@ The <xref:SampSharp.Entities.SAMP.GlobalObject> component provides properties an
 
 ```csharp
 obj.Position = new Vector3(150, 250, 35);  // Change position
-obj.Rotation = new Vector3(0, 0, 90);      // Change rotation
+obj.RotationEuler = new Vector3(0, 0, 90); // Change rotation (degrees)
 ```
 
 See <xref:SampSharp.Entities.SAMP.GlobalObject> for the full API.

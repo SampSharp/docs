@@ -19,6 +19,8 @@ public class Startup : IEcsStartup
         context.UseEntities()
             .UseCommands();
     }
+
+    // ConfigureServices and Configure omitted
 }
 ```
 
@@ -81,6 +83,8 @@ public class Startup : IEcsStartup
             .UsePlayerCommands(cfg => cfg.StringComparison = StringComparison.Ordinal)
             .UseConsoleCommands(cfg => cfg.StringComparison = StringComparison.Ordinal);
     }
+
+    // ConfigureServices and Configure omitted
 }
 ```
 
@@ -322,8 +326,21 @@ public class MyPermissionChecker : IPermissionChecker
         if (permission == null)
             return true; // No permission requirement
         
-        return player.HasPermission(permission);
+        return HasPlayerPermission(player, permission);
     }
+
+    private bool HasPlayerPermission(Player player, string permission) => false; // your own logic
+}
+```
+
+`[RequiresPermission("admin")]` is a shorthand for `[CommandTag("permission", "admin")]`:
+
+```csharp
+[PlayerCommand("ban")]
+[RequiresPermission("admin")]
+public void BanCommand(Player player, Player target)
+{
+    target.Ban("Banned by an admin");
 }
 ```
 
@@ -385,6 +402,22 @@ services.RemoveAll(typeof(IPermissionChecker));
 services.AddSingleton<IPermissionChecker, MyPermissionChecker>();
 ```
 
+### Built-in Messages
+
+The prefix, color and permission message used by the default messages can be changed when enabling the commands:
+
+```csharp
+context.UseEntities()
+    .UsePlayerCommands(options =>
+    {
+        options.UsageMessagePrefix = "Use:";
+        options.UsageMessageColor = new Color(255, 255, 0, 255);
+        options.PermissionDeniedMessage = "You cannot do that.";   // null disables the message
+        options.PermissionDeniedMessageColor = new Color(255, 0, 0, 255);
+    })
+    .UseConsoleCommands();
+```
+
 ### Custom Text Formatting
 
 Implement <xref:SampSharp.Entities.SAMP.Commands.ICommandTextFormatter> to customize how command usage, not found, and other error messages are formatted. This is useful for localization or custom message styles.
@@ -397,7 +430,7 @@ public class MyCommandTextFormatter : ICommandTextFormatter
         var prefix = includeSlash ? "/" : "";
         var groupPrefix = group != null ? $"{group} " : "";
         var paramStr = string.Join(" ", parameters.Select(p => 
-            p.IsOptional ? $"[{p.Name}]" : $"<{p.Name}>"
+            p.IsRequired ? $"<{p.Name}>" : $"[{p.Name}]"
         ));
         
         return $"{prefix}{groupPrefix}{commandName} {paramStr}".Trim();
@@ -415,6 +448,43 @@ services.AddSingleton<ICommandTextFormatter, MyCommandTextFormatter>();
 ### Custom Parameter Type Parsing
 
 To support parsing of custom parameter types, implement <xref:SampSharp.Entities.SAMP.Commands.ICommandParameterParserFactory>. The recommended approach is to extend <xref:SampSharp.Entities.SAMP.Commands.DefaultCommandParameterParserFactory> and override the `CreateParser` method to handle your custom types:
+
+A parser implements <xref:SampSharp.Entities.SAMP.Commands.ICommandParameterParser>. It consumes its input from `inputText` and returns `false` if the input does not match:
+
+```csharp
+public class Vector3Parser : ICommandParameterParser
+{
+    private readonly FloatParser _float = new();
+
+    public bool TryParse(IServiceProvider services, ref StringSpan inputText, out object? result)
+    {
+        var rest = inputText;
+        if (_float.TryParse(services, ref rest, out var x) &&
+            _float.TryParse(services, ref rest, out var y) &&
+            _float.TryParse(services, ref rest, out var z))
+        {
+            inputText = rest;
+            result = new Vector3((float)x!, (float)y!, (float)z!);
+            return true;
+        }
+
+        result = null;
+        return false;
+    }
+}
+```
+
+To use a parser for one specific parameter, apply `[CommandParameter]` to it. The attribute can also change the name shown in usage messages:
+
+```csharp
+[PlayerCommand("goto")]
+public void GotoCommand(Player player, [CommandParameter("position", typeof(Vector3Parser))] Vector3 target)
+{
+    player.Position = target;
+}
+```
+
+To use it for every parameter of that type, provide your own parser factory:
 
 ```csharp
 public class MyCommandParameterParserFactory : DefaultCommandParameterParserFactory
@@ -443,4 +513,3 @@ services.RemoveAll(typeof(ICommandParameterParserFactory));
 services.AddSingleton<ICommandParameterParserFactory, MyCommandParameterParserFactory>();
 ```
 
-Your custom parser receives the raw input string and should return a parsed value.
