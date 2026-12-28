@@ -16,7 +16,7 @@ To run SampSharp on your own server you need two things: an open.mp server (64-b
 <div class="ss-download-grid">
 <div class="ss-download" data-download="openmp">
 <h2 id="openmp-server">open.mp server (x64)</h2>
-<p>A 64-bit build of the <a href="https://open.mp">open.mp</a> server. The builds on the official open.mp releases page are 32-bit (x86): on Linux they <strong>do not work</strong> with SampSharp, on Windows see <a href="#32-bit-windows">32-bit Windows</a>.</p>
+<p>A 64-bit build of the <a href="https://open.mp">open.mp</a> server. The builds on the official open.mp releases page are 32-bit (x86): on Linux they <strong>do not work</strong> with SampSharp (<a href="#why-is-sampsharp-not-available-for-32-bit-linux">why?</a>), on Windows see <a href="#32-bit-windows">32-bit Windows</a>.</p>
 <p class="ss-download-version" data-version hidden></p>
 <div class="ss-actions" data-buttons hidden>
 <a class="ss-button ss-button-primary" data-platform="windows"><i class="bi bi-windows"></i> Windows</a>
@@ -47,6 +47,10 @@ SampSharp also runs on the 32-bit (x86) open.mp server on Windows. Use these ins
 - The x86 [.NET runtime](https://dotnet.microsoft.com/download/dotnet).
 
 The steps below are otherwise the same. 64-bit remains the recommended platform.
+
+## Why is SampSharp not available for 32-bit Linux?
+
+SampSharp runs on .NET, and there is no dependable .NET runtime for 32-bit (x86) Linux. Microsoft has never officially supported it, the community builds are less stable with .NET 10 and later, and from .NET 12 it is removed altogether. Use a 64-bit server on Linux. See [Platform & Version Support](xref:platform-support#32-bit-linux) for details.
 
 ## Installing
 
