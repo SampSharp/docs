@@ -5,12 +5,12 @@ uid: examples
 
 # Examples and Tutorials
 
-> [!NOTE]
-> This article is coming soon! Check back later, or feel free to open an issue if you have questions.
+Each tutorial builds something small but complete. Start with a new project, see <xref:quick-start>.
 
-<!--
-TODO: Provide practical examples including:
-- Complete hello world gamemode
-- Basic deathmatch gamemode
-- Admin panel implementation
--->
+| Tutorial | What you learn |
+|---|---|
+| <xref:example-first-gamemode> | Events, commands, timers and keeping data of a player |
+| <xref:example-deathmatch> | Teams, classes, deaths and messages to everyone |
+| <xref:example-admin> | Permissions for commands, and dialogs |
+
+Larger gamemodes are in the [SampSharp samples repository](https://github.com/SampSharp/samples).
