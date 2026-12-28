@@ -1,4 +1,12 @@
 items:
 - href: built-in-events.md
 - href: advanced-topics.md
+  items:
+  - href: async.md
+  - href: openmp-api.md
+  - href: custom-components.md
 - href: examples.md
+  items:
+  - href: example-first-gamemode.md
+  - href: example-deathmatch.md
+  - href: example-admin.md

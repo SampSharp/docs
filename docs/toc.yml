@@ -11,9 +11,15 @@ items:
 - name: Host configuration
   href: host-configuration/toc.yml
 - name: Features
+- href: features/actors.md
+- href: features/audio.md
+- href: features/camera.md
+- href: features/checkpoints.md
+- href: features/classes.md
 - href: features/command-system.md
 - href: features/dialog-menus.md
 - href: features/gang-zones.md
+- href: features/menus.md
 - href: features/npcs.md
 - href: features/objects.md
 - href: features/pickups.md
