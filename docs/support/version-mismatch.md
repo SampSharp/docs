@@ -62,4 +62,4 @@ The component also checks the version of the server. If the server is older than
 SampSharp requires open.mp <minimum> or newer, but this server is running <version>.
 ```
 
-Update your server with the x64 build from the [SampSharp open.mp x64 releases page](https://github.com/SampSharp/openmultiplayer-x64-builds/releases). SampSharp needs a 64-bit server, so the builds on the official open.mp releases page do not work.
+Update your server with the x64 build from the [SampSharp open.mp x64 releases page](https://github.com/SampSharp/openmultiplayer-x64-builds/releases). The builds on the official open.mp releases page are 32-bit and need the 32-bit component, which only exists for Windows, see <xref:download>.
