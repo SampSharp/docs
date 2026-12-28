@@ -16,7 +16,7 @@ To run SampSharp on your own server you need two things: a **64-bit** open.mp se
 <div class="ss-download-grid">
 <div class="ss-download" data-download="openmp">
 <h2 id="openmp-server">open.mp server (x64)</h2>
-<p>A 64-bit build of the open.mp server. The builds on the official open.mp releases page are 32-bit (x86) and <strong>do not work</strong> with SampSharp.</p>
+<p>A 64-bit build of the <a href="https://open.mp">open.mp</a> server. The builds on the official open.mp releases page are 32-bit (x86) and <strong>do not work</strong> with SampSharp.</p>
 <p class="ss-download-version" data-version hidden></p>
 <div class="ss-actions" data-buttons hidden>
 <a class="ss-button ss-button-primary" data-platform="windows"><i class="bi bi-windows"></i> Windows</a>
