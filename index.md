@@ -53,15 +53,15 @@ public class PlayerSystem : ISystem
 <h2 class="ss-title">Up and running in three steps</h2>
 
 <ol class="ss-steps">
-<li><strong>Set up the server</strong><span>Download an x64 open.mp server and add the SampSharp component. <a href="docs/getting-started/quick-start.md">How?</a></span></li>
-<li><strong>Create your project</strong><span>Install the template once, then generate a game mode.</span><div class="ss-term"><code>dotnet new install SampSharp.Templates</code><code>dotnet new sampsharp -n MyFirstGameMode</code></div></li>
-<li><strong>Press F5</strong><span>On first launch you point it at your server, after that you run and debug straight from your IDE.</span></li>
+<li><strong>Install the template</strong><span>Once, with the .NET 10 SDK. <a href="docs/getting-started/quick-start.md">How?</a></span><div class="ss-term"><code>dotnet new install SampSharp.Templates</code></div></li>
+<li><strong>Create your project</strong><span>Generate a game mode. The open.mp server comes with it.</span><div class="ss-term"><code>dotnet new sampsharp -n MyFirstGameMode</code></div></li>
+<li><strong>Press F5</strong><span>Your IDE starts the server with your game mode. Or use <code>dotnet run</code>.</span></li>
 </ol>
 
 <h2 class="ss-title">Keep exploring</h2>
 
 <div class="ss-grid ss-links">
-<a class="ss-card" href="docs/getting-started/quick-start.md"><i class="bi bi-rocket-takeoff"></i><strong>Quick start</strong><span>Install a server and run your first game mode.</span></a>
+<a class="ss-card" href="docs/getting-started/quick-start.md"><i class="bi bi-rocket-takeoff"></i><strong>Quick start</strong><span>Create and run your first game mode.</span></a>
 <a class="ss-card" href="docs/entity-component-system/overview.md"><i class="bi bi-puzzle"></i><strong>Core concepts</strong><span>Entities, components, systems and events.</span></a>
 <a class="ss-card" href="https://github.com/SampSharp/samples"><i class="bi bi-github"></i><strong>Samples</strong><span>Example game modes to learn from.</span></a>
 <a class="ss-card" href="https://discord.gg/gwcHpqp"><i class="bi bi-discord"></i><strong>Discord</strong><span>Ask questions and talk to other developers.</span></a>

@@ -73,10 +73,13 @@ So open.mp's `network.public_addr` is available at `configuration["network:publi
 
 If an environment name is set, SampSharp loads `appsettings.{environment}.json` on top of the base `appsettings.json`. The name is resolved from, in order:
 
-1. The `environment` key in `config.json`.
-2. The `environment` process environment variable.
+1. The `sampsharp.environment` key in `config.json`.
+2. The `DOTNET_ENVIRONMENT` process environment variable.
+3. The `ASPNETCORE_ENVIRONMENT` process environment variable.
 
-For example, to switch between local and production settings, add `appsettings.Development.json` and `appsettings.Production.json` next to your gamemode assembly, then set `environment` to `Development` or `Production` in `config.json` (or set the `environment` environment variable when launching the server).
+Without any of these, the environment is `Production`.
+
+For example, to switch between local and production settings, add `appsettings.Development.json` and `appsettings.Production.json` next to your gamemode assembly, then set `sampsharp.environment` to `Development` or `Production` in `config.json` (or set the `DOTNET_ENVIRONMENT` environment variable when launching the server).
 
 ### Extending with ConfigureAppConfiguration
 
