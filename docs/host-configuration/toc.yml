@@ -2,3 +2,4 @@ items:
 - href: startup.md
 - href: configuration.md
 - href: logging.md
+- href: deployment.md

@@ -73,7 +73,9 @@ All documentation is written in Markdown in the `docs/` folder. For Markdown syn
 index.md                        # Home page
 docs/
 ├── getting-started/
-│   └── quick-start.md
+│   ├── quick-start.md
+│   ├── sampsharp-sdk.md
+│   └── development-server.md
 ├── entity-component-system/    # ECS pages (linked directly from docs/toc.yml)
 │   ├── overview.md
 │   └── ...
