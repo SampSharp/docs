@@ -81,6 +81,32 @@ Without any of these, the environment is `Production`.
 
 For example, to switch between local and production settings, add `appsettings.Development.json` and `appsettings.Production.json` next to your gamemode assembly, then set `sampsharp.environment` to `Development` or `Production` in `config.json` (or set the `DOTNET_ENVIRONMENT` environment variable when launching the server).
 
+The [server which comes with your project](xref:quick-start#the-development-server) sets `sampsharp.environment` to `Development`. That takes precedence over the environment variables, so to run it in another environment, add your own `config.json` to the `openmp` folder of your project.
+
+The `appsettings` files have to end up next to your gamemode assembly. Add this to your project file to copy them when you build or publish:
+
+```xml
+<ItemGroup>
+    <None Update="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
+```
+
+To check the environment in your code, inject <xref:SampSharp.Entities.SampSharpEnvironment> and compare its `EnvironmentName` with the constants in <xref:SampSharp.Entities.Environments>:
+
+```csharp
+public class DebugSystem(SampSharpEnvironment environment) : ISystem
+{
+    [Event]
+    public void OnGameModeInit()
+    {
+        if (environment.EnvironmentName == Environments.Development)
+        {
+            // only during development
+        }
+    }
+}
+```
+
 ### Extending with ConfigureAppConfiguration
 
 To add other configuration sources — a different JSON file, an INI file, a key-value store, a secrets provider — use `ConfigureAppConfiguration` on the host builder. The callback runs after SampSharp's built-in sources, so anything you add wins.
