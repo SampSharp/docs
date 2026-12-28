@@ -175,8 +175,14 @@ article .alert p:last-child {
 
 @media (min-width: 992px) {
   .ss-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: 4.5rem 0 5rem;
+  }
+}
+
+/* Side by side only when the code sample has room next to the title */
+@media (min-width: 1300px) {
+  .ss-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -280,6 +286,13 @@ article .ss-window pre {
   border: 0;
   border-radius: 0;
   font-size: 0.86rem;
+}
+
+/* Wrap long lines of the hero sample instead of scrolling */
+article .ss-window pre,
+article .ss-window pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 article h2.ss-title {

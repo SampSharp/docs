@@ -25,16 +25,13 @@ public class PlayerSystem : ISystem
     [Event]
     public void OnPlayerConnect(Player player)
     {
-        player.SendClientMessage(
-            $"Welcome {player.Name}!");
+        player.SendClientMessage($"Welcome {player.Name}!");
     }
 
     [Event]
-    public void OnPlayerDisconnect(Player player,
-        DisconnectReason reason)
+    public void OnPlayerDisconnect(Player player, DisconnectReason reason)
     {
-        Console.WriteLine(
-            $"{player.Name} left ({reason}).");
+        Console.WriteLine($"{player.Name} left ({reason}).");
     }
 }
 ```
