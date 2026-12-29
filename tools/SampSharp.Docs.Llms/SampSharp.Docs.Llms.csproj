@@ -11,7 +11,7 @@
     <PackageReference Include="Docfx.Common" Version="2.82.0" ExcludeAssets="runtime" />
     <PackageReference Include="Docfx.Plugins" Version="2.82.0" ExcludeAssets="runtime" />
     <PackageReference Include="System.Composition" Version="10.0.12" ExcludeAssets="runtime" />
-    <PackageReference Include="YamlDotNet" Version="18.1.0" ExcludeAssets="runtime" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <!-- DocFX 2.82.0 ships YamlDotNet 18.1.0, which is what runs here, and it only reads files of this repository.
