@@ -78,7 +78,7 @@ The second option is to explicitly specify the parameter types. This is generall
 
 ``` c#
 [NativeMethod(ReferenceIndices = new int[] { 2, 3 })]
-public virtual int CallRemoteFunction(string function, string format, int arg1, int 2)
+public virtual int CallRemoteFunction(string function, string format, int arg1, int arg2)
 {
     throw new NativeNotImplementedException();
 }

@@ -25,9 +25,7 @@ public class Startup : IEcsStartup
 }
 ```
 
-## Core Concepts
-
-### Player Commands vs Console Commands
+## Player and Console Commands
 
 **Player Commands** are invoked when a player types a message starting with `/` in the game chat:
 - Always require a <xref:SampSharp.Entities.SAMP.Player> parameter as the first argument
@@ -40,7 +38,7 @@ public class Startup : IEcsStartup
 - Do not have automatic permission checking
 - Useful for server administration and debugging
 
-### Registering Command Handlers
+## Registering Command Handlers
 
 Command methods must be part of an <xref:SampSharp.Entities.ISystem> implementation. The command system automatically discovers and registers these methods:
 
@@ -61,7 +59,7 @@ public class MyCommandsSystem(IEntityManager entityManager) : ISystem
 }
 ```
 
-### Command Naming
+## Command Naming
 
 Command names come from the `Name` property of the attribute. If `Name` is not specified, the command system infers it from the method name:
 - Method name is converted to lowercase
@@ -92,8 +90,6 @@ public class Startup : IEcsStartup
 With `StringComparison.Ordinal`, `/kill` and `/Kill` are now treated as different commands.
 
 ## Player Commands
-
-### PlayerCommandAttribute
 
 The `[PlayerCommand]` attribute marks a method as a player command:
 
@@ -129,93 +125,23 @@ public void SpawnCommand(Player player, VehicleModelType model, IWorldService wo
 
 ## Console Commands
 
-### ConsoleCommandAttribute
+The `[ConsoleCommand]` attribute marks a method as a console command. There is no permission check. If you need to know who ran the command, declare a <xref:SampSharp.Entities.SAMP.Commands.ConsoleCommandDispatchContext> as the first parameter.
 
-The `[ConsoleCommand]` attribute marks a method as a console command:
+See [Registering command handlers](#registering-command-handlers) for an example.
 
-**Capabilities:**
-- Optional <xref:SampSharp.Entities.SAMP.Commands.ConsoleCommandDispatchContext> parameter (if present, must be the first parameter) for command metadata
-- No permission checking (intended for server-side use)
+## Parameters
 
-See the Registering Command Handlers section above for a console command example.
+### Parameter types
 
-## Options
+The command system automatically parses the following parameter types from user input:
 
-### Command Aliasing
+- `int`, `float`, `double` - Numeric types
+- `bool` - Boolean values (`true`/`false`)
+- `string` - Text input (greedily consumes remaining input for the last parameter, or a single word for non-last parameters)
+- `Player` or `EntityId` - Player matched by player ID or player name
+- Enum types - Parsed by name (case-insensitive)
 
-Use `[Alias]` to provide shorthand names for commands. Multiple aliases are supported:
-
-```csharp
-[CommandGroup("economy")]
-[PlayerCommand(Name = "money")]
-[Alias("$", "cash")]
-public void MoneyCommand(Player player)
-{
-    player.SendClientMessage($"Money: ${player.Money}");
-}
-```
-
-Now `/economy money`, `/$`, and `/cash` all work. Note that aliases bypass the command group—they're global shortcuts regardless of the group hierarchy. Aliases work for both player and console commands.
-
-### Command Groups
-
-Command groups organize commands into hierarchies. Apply groups to the entire system class or to individual methods using `[CommandGroup]`:
-
-```csharp
-[CommandGroup("admin")]
-public class AdminCommandsSystem : ISystem
-{
-    [PlayerCommand(Name = "kick")]
-    public void KickCommand(Player player, Player target) { }
-
-    [PlayerCommand(Name = "ban")]
-    public void BanCommand(Player player, Player target) { }
-}
-```
-
-This creates `/admin kick` and `/admin ban` commands. Groups can be stacked for deeper hierarchies by applying multiple `[CommandGroup]` attributes.
-
-### Command Overloading
-
-Multiple command handlers can have the same name with different parameter signatures. This is useful for commands that support different use cases:
-
-```csharp
-[CommandGroup("teleport")]
-[PlayerCommand(Name = "player")]
-public void TeleportCommand(Player player, Player target)
-{
-    // /teleport player <target_name>
-    player.Position = target.Position;
-    player.SendClientMessage($"Teleported to {target.Name}");
-}
-
-[CommandGroup("teleport")]
-[PlayerCommand(Name = "player")]
-public void TeleportCommand(Player player, float x, float y, float z)
-{
-    // /teleport player <x> <y> <z>
-    player.Position = new Vector3(x, y, z);
-    player.SendClientMessage($"Teleported to ({x}, {y}, {z})");
-}
-
-[CommandGroup("teleport")]
-[PlayerCommand(Name = "player")]
-[Alias("tp")]
-public void TeleportCommand(Player player, Player target, float x, float y, float z)
-{
-    // /teleport player <target_name> <x> <y> <z> OR /tp <target_name> <x> <y> <z>
-    // Admin command to teleport another player
-    target.Position = new Vector3(x, y, z);
-    player.SendClientMessage($"Teleported {target.Name} to ({x}, {y}, {z})");
-}
-```
-
-The command system automatically selects the correct overload based on parameter types and count:
-- `/teleport player Johnny` calls the first overload (Player parameter)
-- `/teleport player 100 200 50` calls the second overload (three float parameters)
-- `/teleport player Johnny 100 200 50` or `/tp Johnny 100 200 50` calls the third overload (Player + three floats)
-
-Command overloading works for both player and console commands.
+Any other parameter type not in this list is treated as a dependency injection parameter and resolved from the service collection.
 
 ### Optional Parameters
 
@@ -261,29 +187,85 @@ public void MoneyCommand(Player player, IWorldService worldService, int? amount 
 
 The injected `IWorldService` is provided automatically, while `amount` remains optional from user input.
 
-### Command Introspection
+## Organizing Commands
 
-The <xref:SampSharp.Entities.SAMP.Commands.IPlayerCommandService> provides access to all registered commands:
+### Command Groups
+
+Command groups organize commands into hierarchies. Apply groups to the entire system class or to individual methods using `[CommandGroup]`:
 
 ```csharp
-[PlayerCommand(Name = "help")]
-public void HelpCommand(Player player, IPlayerCommandService commands)
+[CommandGroup("admin")]
+public class AdminCommandsSystem : ISystem
 {
-    player.SendClientMessage("--- Available Commands ---");
-    
-    var commandList = commands.Registry.GetAll()
-        .OrderBy(c => c.Name)
-        .ToList();
+    [PlayerCommand(Name = "kick")]
+    public void KickCommand(Player player, Player target) { }
 
-    foreach (var cmd in commandList)
-    {
-        var aliases = cmd.Aliases.Count > 0 
-            ? $" ({string.Join(", ", cmd.Aliases.Select(a => $"/{a.Name}"))})" 
-            : "";
-        player.SendClientMessage($"/{cmd.Name}{aliases}");
-    }
+    [PlayerCommand(Name = "ban")]
+    public void BanCommand(Player player, Player target) { }
 }
 ```
+
+This creates `/admin kick` and `/admin ban` commands. Groups can be stacked for deeper hierarchies by applying multiple `[CommandGroup]` attributes.
+
+### Command Aliasing
+
+Use `[Alias]` to provide shorthand names for commands. Multiple aliases are supported:
+
+```csharp
+[CommandGroup("economy")]
+[PlayerCommand(Name = "money")]
+[Alias("$", "cash")]
+public void MoneyCommand(Player player)
+{
+    player.SendClientMessage($"Money: ${player.Money}");
+}
+```
+
+Now `/economy money`, `/$`, and `/cash` all work. Note that aliases bypass the command group—they're global shortcuts regardless of the group hierarchy. Aliases work for both player and console commands.
+
+### Command Overloading
+
+Multiple command handlers can have the same name with different parameter signatures. This is useful for commands that support different use cases:
+
+```csharp
+[CommandGroup("teleport")]
+[PlayerCommand(Name = "player")]
+public void TeleportCommand(Player player, Player target)
+{
+    // /teleport player <target_name>
+    player.Position = target.Position;
+    player.SendClientMessage($"Teleported to {target.Name}");
+}
+
+[CommandGroup("teleport")]
+[PlayerCommand(Name = "player")]
+public void TeleportCommand(Player player, float x, float y, float z)
+{
+    // /teleport player <x> <y> <z>
+    player.Position = new Vector3(x, y, z);
+    player.SendClientMessage($"Teleported to ({x}, {y}, {z})");
+}
+
+[CommandGroup("teleport")]
+[PlayerCommand(Name = "player")]
+[Alias("tp")]
+public void TeleportCommand(Player player, Player target, float x, float y, float z)
+{
+    // /teleport player <target_name> <x> <y> <z> OR /tp <target_name> <x> <y> <z>
+    // Admin command to teleport another player
+    target.Position = new Vector3(x, y, z);
+    player.SendClientMessage($"Teleported {target.Name} to ({x}, {y}, {z})");
+}
+```
+
+The command system automatically selects the correct overload based on parameter types and count:
+- `/teleport player Johnny` calls the first overload (Player parameter)
+- `/teleport player 100 200 50` calls the second overload (three float parameters)
+- `/teleport player Johnny 100 200 50` or `/tp Johnny 100 200 50` calls the third overload (Player + three floats)
+
+Command overloading works for both player and console commands.
+
+## Access Control
 
 ### Player Component Checking
 
@@ -345,31 +327,6 @@ public void BanCommand(Player player, Player target)
 }
 ```
 
-## Return Values
-
-Command methods can return values to indicate success or failure:
-
-- `void` - Standard synchronous command execution (always treated as success)
-- `bool` - Returns `true` to indicate success, or `false` to indicate the command was not recognized (proceeds as if command was not found)
-- `Task` - Asynchronous command execution (always treated as success)
-- `Task<bool>` - For synchronous completion, the bool indicates success/failure. For async completion, the task completion is assumed to be success regardless of the return value
-
-## Parameter Types
-
-The command system automatically parses the following parameter types from user input:
-
-- `int`, `float`, `double` - Numeric types
-- `bool` - Boolean values (`true`/`false`)
-- `string` - Text input (greedily consumes remaining input for the last parameter, or a single word for non-last parameters)
-- `Player` or `EntityId` - Player matched by player ID or player name
-- Enum types - Parsed by name (case-insensitive)
-
-Any other parameter type not in this list is treated as a dependency injection parameter and resolved from the service collection.
-
-## Customization
-
-The command system provides extension points for customization: permission checking, text formatting, and custom parameter type parsing.
-
 ### Permission Checking
 
 Implement <xref:SampSharp.Entities.SAMP.Commands.IPermissionChecker> to define custom permission logic for player commands. The default implementation allows all commands.
@@ -402,6 +359,41 @@ Register your custom permission checker in your startup class to replace the def
 services.RemoveAll(typeof(IPermissionChecker));
 services.AddSingleton<IPermissionChecker, MyPermissionChecker>();
 ```
+
+## Return Values
+
+Command methods can return values to indicate success or failure:
+
+- `void` - Standard synchronous command execution (always treated as success)
+- `bool` - Returns `true` to indicate success, or `false` to indicate the command was not recognized (proceeds as if command was not found)
+- `Task` - Asynchronous command execution (always treated as success)
+- `Task<bool>` - For synchronous completion, the bool indicates success/failure. For async completion, the task completion is assumed to be success regardless of the return value
+
+## Listing Commands
+
+The <xref:SampSharp.Entities.SAMP.Commands.IPlayerCommandService> provides access to all registered commands:
+
+```csharp
+[PlayerCommand(Name = "help")]
+public void HelpCommand(Player player, IPlayerCommandService commands)
+{
+    player.SendClientMessage("--- Available Commands ---");
+    
+    var commandList = commands.Registry.GetAll()
+        .OrderBy(c => c.Name)
+        .ToList();
+
+    foreach (var cmd in commandList)
+    {
+        var aliases = cmd.Aliases.Count > 0 
+            ? $" ({string.Join(", ", cmd.Aliases.Select(a => $"/{a.Name}"))})" 
+            : "";
+        player.SendClientMessage($"/{cmd.Name}{aliases}");
+    }
+}
+```
+
+## Customization
 
 ### Built-in Messages
 
@@ -448,8 +440,6 @@ services.AddSingleton<ICommandTextFormatter, MyCommandTextFormatter>();
 
 ### Custom Parameter Type Parsing
 
-To support parsing of custom parameter types, implement <xref:SampSharp.Entities.SAMP.Commands.ICommandParameterParserFactory>. The recommended approach is to extend <xref:SampSharp.Entities.SAMP.Commands.DefaultCommandParameterParserFactory> and override the `CreateParser` method to handle your custom types:
-
 A parser implements <xref:SampSharp.Entities.SAMP.Commands.ICommandParameterParser>. It consumes its input from `inputText` and returns `false` if the input does not match:
 
 ```csharp
@@ -485,7 +475,7 @@ public void GotoCommand(Player player, [CommandParameter("position", typeof(Vect
 }
 ```
 
-To use it for every parameter of that type, provide your own parser factory:
+To use it for every parameter of that type, provide your own <xref:SampSharp.Entities.SAMP.Commands.ICommandParameterParserFactory>. The easiest way is to extend <xref:SampSharp.Entities.SAMP.Commands.DefaultCommandParameterParserFactory>:
 
 ```csharp
 public class MyCommandParameterParserFactory : DefaultCommandParameterParserFactory
@@ -513,4 +503,3 @@ Register your custom parser factory in your startup class:
 services.RemoveAll(typeof(ICommandParameterParserFactory));
 services.AddSingleton<ICommandParameterParserFactory, MyCommandParameterParserFactory>();
 ```
-

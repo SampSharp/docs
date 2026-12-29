@@ -9,8 +9,8 @@ Your game mode class is your main SampSharp class. Every SA-MP callback is
 turned into a C# event by SampSharp and can be found within your game mode
 class. Functions which are normally run from within your `OnGameModeInit`
 callback in Pawn, can be found as methods within the game mode class. You can
-create a game mode class by creating a class which inherrits from `BaseMode`. In
-general, you should only have one class which inherrits from `BaseMode`.
+create a game mode class by creating a class which inherits from `BaseMode`. In
+general, you should only have one class which inherits from `BaseMode`.
 
 Initialization
 --------------
@@ -21,7 +21,7 @@ event is by overriding the event invocator, `OnInitialized`.
 ``` cs
 public class GameMode : BaseMode
 {
-    protected override void OnInitialized(EvenArgs e)
+    protected override void OnInitialized(EventArgs e)
     {
         // Call the base implementation of this method. The base implementation handles calling the Initialized event.
         base.OnInitialized(e);

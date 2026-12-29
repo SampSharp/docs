@@ -1,10 +1,10 @@
 ---
-title: Gang zones
+title: Gang Zones
 uid: gang-zones
 description: "Create gang zones, show and flash them, and track players entering and leaving."
 ---
 
-# Gang zones
+# Gang Zones
 
 A gang zone is a 2D rectangular overlay on a player's radar (and, when shown, a coloured square on the world map). They are commonly used to mark turf, mission areas, safe zones, or capture points. SampSharp distinguishes between **global** zones visible to any subset of players (<xref:SampSharp.Entities.SAMP.GangZone>) and **per-player** zones bound to a specific owner (<xref:SampSharp.Entities.SAMP.PlayerGangZone>). Both share most of their surface via the common base <xref:SampSharp.Entities.SAMP.BaseGangZone>.
 
@@ -119,6 +119,21 @@ public void OnPlayerClickGangZone(Player player, GangZone zone)
     player.SendClientMessage($"You clicked zone {zone}.");
 }
 ```
+
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerEnterGangZone(Player, GangZone)` | `void` | Player entered a gang zone. |
+| `OnPlayerLeaveGangZone(Player, GangZone)` | `void` | Player left a gang zone. |
+| `OnPlayerClickGangZone(Player, GangZone)` | `void` | Player clicked a gang zone on the map. |
+| `OnPlayerEnterPlayerGangZone(Player, PlayerGangZone)` | `void` | Player entered a player gang zone. |
+| `OnPlayerLeavePlayerGangZone(Player, PlayerGangZone)` | `void` | Player left a player gang zone. |
+| `OnPlayerClickPlayerGangZone(Player, PlayerGangZone)` | `void` | Player clicked a player gang zone on the map. |
+
+The enter and leave events only run for zones which you [track](#enter--leave-tracking).
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Lifetime
 

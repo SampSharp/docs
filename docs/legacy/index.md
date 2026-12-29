@@ -24,10 +24,10 @@ SampSharp v0.x consists of a few parts:
 - Two variants of frameworks for writing a game mode with .NET: SampSharp.GameMode and SampSharp.Entities
 
 ## Frameworks
-SampSharp provides two frameworks for developing game modes. Though you can make any game mode you want with either framework, they differ vastly and how you structure you code and how you will interact with the different entities within SA-MP.
+SampSharp provides two frameworks for developing game modes. Though you can make any game mode you want with either framework, they differ vastly and how you structure your code and how you will interact with the different entities within SA-MP.
 
 ### SampSharp.GameMode
-SampSharp.GameMode is the most mature framework we provide. This framework is the easiest to get started with for beginners. It provides classes and types for every entity or resource SA-MP has to offer. For every entity created in SA-MP an instance is created of the related object-oriented type. For example, when a player connects to the server, an instance of `Player` is created. If you want to send a message to that player, you can simple call `player.SendClientMessage("Your message here");`.
+SampSharp.GameMode is the most mature framework we provide. This framework is the easiest to get started with for beginners. It provides classes and types for every entity or resource SA-MP has to offer. For every entity created in SA-MP an instance is created of the related object-oriented type. For example, when a player connects to the server, an instance of `Player` is created. If you want to send a message to that player, you can simply call `player.SendClientMessage("Your message here");`.
 
 On GitHub you can find [a port of the Grandlarc game mode using SampSharp.GameMode](https://github.com/SampSharp/sample-gm-grandlarc/tree/main/src/Grandlarc).
 

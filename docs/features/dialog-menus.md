@@ -6,11 +6,14 @@ description: "Show dialogs and await the response, and use GTA menus."
 
 # Dialogs and Menus
 
-SampSharp exposes two distinct UI systems for presenting choices to players: **dialogs** and **menus**. Dialogs are pop-up windows provided by SA-MP. Menus are the overlay menus built into GTA: San Andreas itself, repurposed by SA-MP for scripting.
-
-## Dialogs
+A dialog is a pop-up window with a message, a text field or a list of rows. For the menu boxes of GTA: San Andreas, which leave the world visible, see [Menus](#menus).
 
 Dialogs are displayed using <xref:SampSharp.Entities.SAMP.IDialogService>. The service accepts typed dialog objects and returns strongly-typed response structs — you do not work with raw dialog IDs or string callbacks.
+
+> [!NOTE]
+> `Vector2` and `Vector3` are in the `System.Numerics` namespace: add `using System.Numerics;` at the top of your file.
+
+## Dialogs
 
 ### Dialog types
 
@@ -298,131 +301,95 @@ public async Task OnPlayerConnect(Player player, IDialogService dialogs)
 > [!NOTE]
 > Showing a new dialog to a player automatically dismisses any dialog already open for that player.
 
----
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnDialogResponse(Player, int dialogId, DialogResponse response, int listItem, string inputText)` | `void` | Player responded to a dialog. |
+
+`IDialogService` passes the response to your callback or task, so you usually do not need this event.
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Menus
 
-SA-MP menus are an in-game screen — distinct from dialogs — that display one or two columns of selectable items. The player navigates rows with the up and down arrow keys, selects the current row with Space, and exits the menu with Enter.
+A menu is the box with one or two columns of options which the game shows in shops. The player moves through it with the arrow keys, chooses with the sprint key and leaves with the enter vehicle key.
+
+For most purposes a [dialog](#dialogs) is easier: it can be longer, has an input box and returns the answer where you show it. Menus are useful when the player has to keep seeing the world, for example to preview skins or vehicles.
 
 ### Creating a menu
 
-Use `IWorldService.CreateMenu` to create a menu entity. Specify the title, screen position (in 2D screen coordinates), and column widths in pixels.
+Create a menu once, with <xref:SampSharp.Entities.SAMP.IWorldService.CreateMenu*>. The position is in screen coordinates on a 640x480 screen, and the widths are those of the columns. A second width makes it a menu with two columns.
 
 ```csharp
-[Event]
-public void OnGameModeInit(IWorldService worldService)
+using System.Numerics;
+
+public class ShopSystem : ISystem
 {
-    var menu = worldService.CreateMenu(
-        title: "Actions",
-        position: new Vector2(200, 100),
-        col0Width: 200
-    );
+    private Menu _menu = null!;
 
-    menu.AddItem("Buy weapon");
-    menu.AddItem("Heal");
-    menu.AddItem("Quit");
-}
-```
-
-For a two-column menu, supply a second column width:
-
-```csharp
-var menu = worldService.CreateMenu(
-    title: "Shop",
-    position: new Vector2(200, 100),
-    col0Width: 150,
-    col1Width: 80
-);
-
-menu.Col0Header = "Item";
-menu.Col1Header = "Price";
-
-menu.AddItem("AK-47",    "$500");
-menu.AddItem("Shotgun",  "$300");
-menu.AddItem("Health",   "$100");
-```
-
-> [!NOTE]
-> Menus support a maximum of 12 items. Items past the 12th are not displayed. Each item text may be at most 31 characters.
-
-### Showing and hiding a menu
-
-Call `Show(player)` to display the menu to a specific player, and `Hide(player)` to dismiss it:
-
-```csharp
-menu.Show(player);
-// later...
-menu.Hide(player);
-```
-
-### Handling menu events
-
-Listen for `OnPlayerSelectedMenuRow` and `OnPlayerExitedMenu` in an <xref:SampSharp.Entities.ISystem>:
-
-```csharp
-public class MenuEventSystem : ISystem
-{
-    private readonly Menu _actionsMenu;
-
-    public MenuEventSystem(IWorldService worldService)
+    [Event]
+    public void OnGameModeInit(IWorldService world)
     {
-        _actionsMenu = worldService.CreateMenu("Actions", new Vector2(200, 100), 200);
-        _actionsMenu.AddItem("Buy weapon");
-        _actionsMenu.AddItem("Heal");
-        _actionsMenu.AddItem("Quit");
+        _menu = world.CreateMenu("Shop", new Vector2(50, 180), col0Width: 120, col1Width: 80);
+        _menu.Col0Header = "Item";
+        _menu.Col1Header = "Price";
+        _menu.AddItem("Health", "$500");
+        _menu.AddItem("Armour", "$800");
+    }
+
+    [PlayerCommand]
+    public void Shop(Player player)
+    {
+        player.ToggleControllable(false);
+        _menu.Show(player);
     }
 
     [Event]
-    public void OnPlayerSelectedMenuRow(Player player, byte row)
+    public void OnPlayerSelectedMenuRow(Player player, int row)
     {
-        switch (row)
-        {
-            case 0:
-                player.SendClientMessage("You chose: Buy weapon");
-                break;
-            case 1:
-                player.Health = 100;
-                player.SendClientMessage("You have been healed.");
-                break;
-            case 2:
-                player.SendClientMessage("Goodbye!");
-                player.Kick();
-                break;
-        }
+        if (player.Menu != _menu)
+            return;
 
-        _actionsMenu.Hide(player);
+        if (row == 0)
+            player.Health = 100;
+        else if (row == 1)
+            player.Armour = 100;
+
+        Close(player);
     }
 
     [Event]
     public void OnPlayerExitedMenu(Player player)
     {
-        // Player closed the menu without selecting a row
-        player.SendClientMessage("Menu closed.");
+        Close(player);
+    }
+
+    private void Close(Player player)
+    {
+        _menu.Hide(player);
+        player.ToggleControllable(true);
     }
 }
 ```
 
-> [!TIP]
-> `OnPlayerSelectedMenuRow` fires globally — it is not scoped to a specific menu instance. When your gamemode shows different menus to the same player, attach a custom [component](xref:entities-components) to the player that records which menu is currently visible, and read it in the event handler to dispatch the row to the right code.
+A menu holds at most 12 rows, and the text of an item at most 31 characters. Rows are numbered from 0, in the order you added them. The events do not pass the menu, so compare `player.Menu` when you have more than one.
+
+The player can still walk while a menu is open. Freeze them with `ToggleControllable(false)`, as above, if the arrow keys should only move through the menu.
+
+A menu can be shown to several players at once, but a player sees only one menu at a time.
+
+### Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerSelectedMenuRow(Player, int row)` | `void` | Player selected a menu row. |
+| `OnPlayerExitedMenu(Player)` | `void` | Player closed a menu. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ### Disabling rows
 
-Call `DisableRow(int row)` to grey out a row and make it unselectable. Use `IsRowEnabled(int row)` to check whether a row is still active.
+`DisableRow(2)` greys out the third row, so it cannot be chosen, and `IsRowEnabled(2)` tells whether it still can. `Disable()` does this for the whole menu, see `IsEnabled`.
 
-```csharp
-menu.DisableRow(2); // grey out the third row
-```
-
-### Disabling the entire menu
-
-`Disable()` prevents any row from being selected. Check the current state with the `IsEnabled` property.
-
-```csharp
-if (menu.IsEnabled)
-{
-    menu.Disable();
-}
-```
-
-> [!TIP]
-> A `Menu` is a global entity — the same instance can be shown to different players simultaneously by calling `Show(player)` for each player. Each player can see only one menu at a time.
+See <xref:SampSharp.Entities.SAMP.Menu> for the full API.

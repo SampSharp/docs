@@ -68,7 +68,7 @@ worldService.CreatePlayerPickup(
     parent: player);
 ```
 
-## Handling pickup events
+## Events
 
 When a player walks over a pickup, SampSharp dispatches one of two events depending on whether the pickup is bound to a player:
 
@@ -93,6 +93,13 @@ public class PickupSystem : ISystem
 
 > [!NOTE]
 > Static pickups created with `CreateStaticPickup` are handled by the server and do **not** fire these events.
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerPickUpPickup(Player, Pickup)` | `void` | Player picked up a global pickup. |
+| `OnPlayerPickUpPlayerPickup(Player, PlayerPickup)` | `void` | Player picked up a player pickup. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Manipulating pickups
 

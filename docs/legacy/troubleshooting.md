@@ -5,11 +5,12 @@ uid: legacy-troubleshooting
 
 # Troubleshooting
 
-Running on Linux
-----------------
+## Running on Linux
 
-You might run into some errors while running SampSharp on Linux for the first
-time. A list of known errors and solutions can be found.
+> [!IMPORTANT]
+> Legacy SampSharp does not officially support Linux, see <xref:linux-x86>. These solutions may help if you run it there anyway.
+
+Known errors and their solutions:
 
 ### No usable version of the libssl was found
 - *Error*: No usable version of the libssl was found

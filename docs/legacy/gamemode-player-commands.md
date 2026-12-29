@@ -92,7 +92,7 @@ class AnyClass
     [Command("hello")]
     private static void SayHelloCommand(BasePlayer sender, BasePlayer player, int money)
     {
-        player.SendClientMessage("{0} says hello and has given you ${1}!", player, money)
+        player.SendClientMessage("{0} says hello and has given you ${1}!", player, money);
         player.Money += money;
     }
 
@@ -137,7 +137,7 @@ If you'd like a parameter to be parsed in a non-default way you can explicitly s
 class AnyClass
 {
     [Command("repeat")]
-    private void RepeatCommand(BasePlaye sender, [Parameter(typeof(WordType))]string word)
+    private void RepeatCommand(BasePlayer sender, [Parameter(typeof(WordType))]string word)
     {
         // `/repeat hello world` still only prints `hello` twice. `world` is discarded.
 
@@ -241,7 +241,7 @@ class AdminCommandsClass
         // Command: `/admin spawn`
     }
 
-    [Command("restart"))]
+    [Command("restart")]
     private static void RestartCommand(BasePlayer sender)
     {
         // Command: `/admin restart`
@@ -399,7 +399,7 @@ class AnyClass
         sender.SendClientMessage("You entered amount: {0}", amount);
     }
     [Command("transfer")]
-    private static void TransferCommand(BasePlayer sender, string word, amount)
+    private static void TransferCommand(BasePlayer sender, string word, int amount)
     {
         sender.SendClientMessage("You entered amount: {0} and word: {1}", amount, word);
     }
