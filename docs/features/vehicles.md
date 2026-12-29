@@ -51,7 +51,7 @@ worldService.CreateStaticVehicle(
 
 For everything else, use `CreateVehicle` so you can also create vehicles outside of init (mission spawns, garage purchases, etc.).
 
-## Handling Vehicle Events
+## Events
 
 You can respond to vehicle-related events such as when a vehicle spawns, a player enters or exits a vehicle, and more. Here are some common event handlers:
 
@@ -78,7 +78,15 @@ public class VehicleEventSystem : ISystem
 }
 ```
 
-For a full list of available vehicle events, see <xref:built-in-events>.
+| Signature | Returns | Description |
+|---|---|---|
+| `OnVehicleSpawn(Vehicle)` | `void` | Vehicle spawned. |
+| `OnVehicleDeath(Vehicle, Player killer)` | `void` | Vehicle was destroyed. |
+| `OnPlayerEnterVehicle(Player, Vehicle, bool isPassenger)` | `void` | Player entered a vehicle. |
+| `OnPlayerExitVehicle(Player, Vehicle)` | `void` | Player exited a vehicle. |
+| `OnVehicleMod(Player, Vehicle, int componentId)` | `bool` *(true)* | Player added a mod. Return `false` to reject. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Manipulating Vehicles
 

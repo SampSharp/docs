@@ -51,19 +51,19 @@ public void OnPlayerSpawn(Player player, IWorldService worldService)
 
 Only the specified player can see and interact with this object.
 
-## Handling Object Events
+## Events
 
-You can respond to object-related events, such as when an object is moved. For example:
+| Signature | Returns | Description |
+|---|---|---|
+| `OnObjectMoved(GlobalObject)` | `void` | Object finished moving. |
+| `OnPlayerObjectMoved(Player, PlayerObject)` | `void` | Player object finished moving. |
+| `OnObjectSelected(Player, GlobalObject, int model, Vector3 position)` | `void` | Player selected an object. |
+| `OnObjectEdited(Player, GlobalObject, ObjectEditResponse response, Vector3 offset, Vector3 rotation)` | `void` | Object was edited. |
+| `OnPlayerAttachedObjectEdited(Player, int index, bool saved, ObjectAttachmentSlotData data)` | `void` | Attached object was edited. |
 
-```csharp
-[Event]
-public void OnObjectMoved(GlobalObject obj)
-{
-    // Handle object movement
-}
-```
+`ObjectEditResponse` and `ObjectAttachmentSlotData` are in the `SampSharp.OpenMp.Core.Api` namespace.
 
-See <xref:built-in-events> for a full list of available object events.
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Manipulating Objects
 
@@ -79,4 +79,3 @@ See <xref:SampSharp.Entities.SAMP.GlobalObject> for the full API.
 ## Lifetime
 
 A `GlobalObject` or `PlayerObject` is destroyed when you call `Destroy()` on it, when its parent entity is destroyed (a `PlayerObject` is destroyed when its owning player disconnects), or when the server shuts down. As with any component, holding the reference across an `await` or timer callback can yield a destroyed instance — guard with `if (obj)` before use. See [Component liveness](xref:entities-components#component-liveness) for the full explanation.
-

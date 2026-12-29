@@ -58,7 +58,7 @@ public void OnPlayerSpawn(Player player)
 
 See <xref:npcs> for details on both NPC mechanisms.
 
-## Handling player events
+## Events
 
 SampSharp surfaces a wide range of player events. A few of the most commonly used:
 
@@ -99,7 +99,18 @@ public class PlayerEventSystem : ISystem
 }
 ```
 
-See <xref:built-in-events> for the full list of player events and their return-value semantics.
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerConnect(Player)` | `void` | A player connected. |
+| `OnPlayerDisconnect(Player, DisconnectReason reason)` | `void` | A player disconnected. |
+| `OnPlayerSpawn(Player)` | `void` | Player spawned. |
+| `OnPlayerDeath(Player, Player killer, Weapon reason)` | `void` | Player died. |
+| `OnPlayerTakeDamage(Player, Player from, float amount, Weapon weapon, BodyPart part)` | `void` | Player took damage. |
+| `OnPlayerText(Player, string message)` | `bool` *(true)* | Player sent chat. Return `false` to suppress the message. |
+| `OnPlayerStateChange(Player, PlayerState newState, PlayerState oldState)` | `void` | Player state changed (on foot, driving, ...). |
+| `OnPlayerKeyStateChange(Player, Keys newKeys, Keys oldKeys)` | `void` | Pressed keys changed. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Class selection and spawning
 

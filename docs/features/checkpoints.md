@@ -103,6 +103,17 @@ public class Racer : Component
 }
 ```
 
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerEnterCheckpoint(Player)` | `void` | Player entered a checkpoint. |
+| `OnPlayerLeaveCheckpoint(Player)` | `void` | Player left a checkpoint. |
+| `OnPlayerEnterRaceCheckpoint(Player)` | `void` | Player entered a race checkpoint. |
+| `OnPlayerLeaveRaceCheckpoint(Player)` | `void` | Player left a race checkpoint. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
+
 ## Map icons
 
 A map icon is a symbol on the radar and the map. A player can have 100 of them, numbered 0 to 99. You choose the number, and use it again to remove or replace the icon.

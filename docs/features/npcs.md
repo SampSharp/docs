@@ -152,30 +152,16 @@ npc.StartPlayback(recordId, autoUnload: false);
 
 ## Events
 
-NPC events follow the same pattern as other events — declare a handler with `[Event]` in a system. A few of the most useful:
+| Signature | Returns | Description |
+|---|---|---|
+| `OnNPCSpawn(Npc)` | `void` | NPC spawned. |
+| `OnNPCDeath(Npc, Player killer, Weapon reason)` | `void` | NPC died. |
+| `OnNPCFinishMove(Npc)` | `void` | NPC finished moving. |
+| `OnNPCFinishMovePath(Npc, int pathId)` | `void` | NPC finished a move path. |
+| `OnNPCTakeDamage(Npc, Player from, float amount, Weapon weapon, BodyPart part)` | `bool` *(true)* | NPC took damage. Return `false` to reject. |
+| `OnNPCPlaybackEnd(Npc, int recordId)` | `void` | NPC playback ended. |
 
-```csharp
-public class NpcEventSystem : ISystem
-{
-    [Event]
-    public void OnNPCSpawn(Npc npc) { /* ... */ }
-
-    [Event]
-    public void OnNPCDeath(Npc npc, Player killer, Weapon reason) { /* ... */ }
-
-    [Event]
-    public void OnNPCFinishMove(Npc npc) { /* arrived at MoveTo target */ }
-
-    [Event]
-    public bool OnNPCTakeDamage(Npc npc, Player from, float amount, Weapon weapon, BodyPart part)
-    {
-        // Return false to reject the damage
-        return true;
-    }
-}
-```
-
-See <xref:built-in-events> for the full list of NPC events.
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Lifetime
 

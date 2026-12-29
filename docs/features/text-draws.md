@@ -199,6 +199,17 @@ preview.SetPreviewVehicleColor(1, 1);
 preview.Show();
 ```
 
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerClickTextDraw(Player, TextDraw)` | `void` | Player clicked a text draw. |
+| `OnPlayerClickPlayerTextDraw(Player, PlayerTextDraw)` | `void` | Player clicked one of their player text draws. |
+| `OnPlayerCancelTextDrawSelection(Player)` | `bool` *(true)* | Player cancelled text draw selection. |
+| `OnPlayerCancelPlayerTextDrawSelection(Player)` | `bool` *(true)* | Player cancelled player text draw selection. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
+
 ## Lifetime
 
 A `TextDraw` or `PlayerTextDraw` is destroyed when you call `Destroy()` on it, when its parent entity is destroyed, or when the server shuts down. A `PlayerTextDraw` is **not** implicitly tied to its owner's lifetime — pass `parent: player` to `CreatePlayerTextDraw` if you want the text draw to disappear when the player disconnects. As with any component, holding the reference across an `await` or timer callback can yield a destroyed instance — guard with `if (draw)` before use. See [Component liveness](xref:entities-components#component-liveness) for the full explanation.

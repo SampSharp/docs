@@ -75,6 +75,15 @@ The player can still walk while a menu is open. Freeze them with `ToggleControll
 
 A menu can be shown to several players at once, but a player sees only one menu at a time.
 
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerSelectedMenuRow(Player, int row)` | `void` | Player selected a menu row. |
+| `OnPlayerExitedMenu(Player)` | `void` | Player closed a menu. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
+
 ## Disabling rows
 
 `DisableRow(2)` greys out the third row, so it cannot be chosen, and `IsRowEnabled(2)` tells whether it still can. `Disable()` does this for the whole menu, see `IsEnabled`.

@@ -120,6 +120,21 @@ public void OnPlayerClickGangZone(Player player, GangZone zone)
 }
 ```
 
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerEnterGangZone(Player, GangZone)` | `void` | Player entered a gang zone. |
+| `OnPlayerLeaveGangZone(Player, GangZone)` | `void` | Player left a gang zone. |
+| `OnPlayerClickGangZone(Player, GangZone)` | `void` | Player clicked a gang zone on the map. |
+| `OnPlayerEnterPlayerGangZone(Player, PlayerGangZone)` | `void` | Player entered a player gang zone. |
+| `OnPlayerLeavePlayerGangZone(Player, PlayerGangZone)` | `void` | Player left a player gang zone. |
+| `OnPlayerClickPlayerGangZone(Player, PlayerGangZone)` | `void` | Player clicked a player gang zone on the map. |
+
+The enter and leave events only run for zones which you [track](#enter--leave-tracking).
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
+
 ## Lifetime
 
 A `GangZone` or `PlayerGangZone` is destroyed when you call `Destroy()` on it, when its parent entity is destroyed, or when the server shuts down. A `PlayerGangZone` is **not** implicitly tied to its owner's lifetime — see [Player gang zones](#player-gang-zones) above for parenting it to the player if you want that. As with any component, holding the reference across an `await` or timer callback can yield a destroyed instance — guard with `if (zone)` before use. See [Component liveness](xref:entities-components#component-liveness) for the full explanation.

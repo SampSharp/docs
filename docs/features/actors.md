@@ -74,9 +74,15 @@ An actor has no death state. When its health reaches zero it keeps standing, and
 
 Setting `IsInvulnerable` stops `OnPlayerGiveDamageActor` from firing. A player only notices the change when the actor streams in again, so set it when you create the actor.
 
-## Streaming
+## Events
 
-`OnActorStreamIn` and `OnActorStreamOut` run when an actor appears or disappears for a player. Both pass the actor and that player.
+| Signature | Returns | Description |
+|---|---|---|
+| `OnActorStreamIn(Actor, Player forPlayer)` | `void` | Actor streamed in. |
+| `OnActorStreamOut(Actor, Player forPlayer)` | `void` | Actor streamed out. |
+| `OnPlayerGiveDamageActor(Player, Actor, float amount, Weapon weapon, BodyPart part)` | `void` | Player damaged an actor. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
 
 ## Removing an actor
 

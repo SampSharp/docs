@@ -109,3 +109,13 @@ public void Home(Player player)
 ```
 
 To send a player back to class selection, call `player.ForceClassSelection()`. It takes effect at their next spawn.
+
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnPlayerRequestClass(Player, Class)` | `bool` *(true)* | Player selected a class at class selection. |
+| `OnPlayerRequestSpawn(Player)` | `bool` *(true)* | Player attempts to spawn. Return `false` to reject. |
+| `OnPlayerSpawn(Player)` | `void` | Player spawned. |
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.

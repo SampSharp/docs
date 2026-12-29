@@ -295,3 +295,13 @@ public async Task OnPlayerConnect(Player player, IDialogService dialogs)
 
 > [!NOTE]
 > Showing a new dialog to a player automatically dismisses any dialog already open for that player.
+
+## Events
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnDialogResponse(Player, int dialogId, DialogResponse response, int listItem, string inputText)` | `void` | Player responded to a dialog. |
+
+`IDialogService` passes the response to your callback or task, so you usually do not need this event.
+
+A handler declares all of these parameters in this order, see <xref:events>. The <xref:built-in-events> page lists every event.
