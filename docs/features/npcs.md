@@ -8,7 +8,7 @@ description: "Create NPCs and control their movement, combat, vehicles and recor
 
 NPCs are server-controlled bots that share the world with real players. SampSharp exposes them through the <xref:SampSharp.Entities.SAMP.Npc> component and the <xref:SampSharp.Entities.SAMP.IWorldService.CreateNpc*> method — you build and drive them entirely from your gamemode.
 
-For lighter-weight characters that just stand around — shop clerks, ambient bystanders, animated background figures — SampSharp also exposes <xref:SampSharp.Entities.SAMP.Actor>, a static non-movable character with a much smaller API. See [Actors](#actors) at the end of the article.
+For characters which only stand around, such as shop clerks and bystanders, use an [actor](xref:actors) instead.
 
 > [!NOTE]
 > SampSharp also exposes the older SA-MP NPC mechanism (`IServerService.ConnectNpc`), but it has been **deprecated** by open.mp. New gamemodes should use the open.mp NPC system covered here. See [Legacy SA-MP NPCs](#legacy-sa-mp-npcs) at the end of the article if you still need to interact with one.
@@ -180,71 +180,6 @@ See <xref:built-in-events> for the full list of NPC events.
 ## Lifetime
 
 An `Npc` is destroyed when you call `Destroy()` on the component, when the parent entity is destroyed, or when the server shuts down. As with any component, holding the reference across an `await` or timer callback can yield a destroyed instance — guard with `if (npc)` before use. See [Component liveness](xref:entities-components#component-liveness) for the full explanation.
-
-## Actors
-
-An <xref:SampSharp.Entities.SAMP.Actor> is a static, non-movable character — it has a skin, a position, a facing angle, health, and can play animations, but cannot walk, drive, or be controlled like an NPC. It's ideal for shop clerks, ambient pedestrians, mission-giver characters, or any visual humanoid that doesn't need behaviour.
-
-Create one through <xref:SampSharp.Entities.SAMP.IWorldService.CreateActor*>:
-
-```csharp
-[Event]
-public void OnGameModeInit(IWorldService worldService)
-{
-    var clerk = worldService.CreateActor(
-        modelId: 156,                            // skin
-        position: new Vector3(1352, -1758, 13),
-        rotation: 0f);
-
-    clerk.IsInvulnerable = true;
-    clerk.ApplyAnimation(
-        library: "SHOP",
-        name: "SHP_Rob_React",
-        fDelta: 4.1f,
-        loop: true, lockX: false, lockY: false, freeze: false,
-        time: TimeSpan.Zero);
-}
-```
-
-The full surface is small: `Skin`, `Health`, `IsInvulnerable`, `Angle`, plus the position/rotation/virtual world properties inherited from <xref:SampSharp.Entities.SAMP.WorldEntity>, and `ApplyAnimation` / `ClearAnimations`. See <xref:SampSharp.Entities.SAMP.Actor> for the complete list.
-
-### Actor events
-
-```csharp
-[Event]
-public void OnActorStreamIn(Actor actor, Player forPlayer) { /* ... */ }
-
-[Event]
-public void OnActorStreamOut(Actor actor, Player forPlayer) { /* ... */ }
-
-[Event]
-public void OnPlayerGiveDamageActor(Player player, Actor actor, float amount, Weapon weapon, BodyPart part)
-{
-    // Actors don't die — they just absorb damage unless you make them invulnerable.
-}
-```
-
-### Damage and invulnerability
-
-By default, actors are **vulnerable** — they can be shot, set on fire, run over, and so on. Damage works differently from players in three important ways:
-
-- Damage **does not automatically subtract from `Health`**. The server raises `OnPlayerGiveDamageActor` with the damage amount, and your code is responsible for applying it (typically `actor.Health -= amount;`).
-- Actors **do not have a death state**. When `Health` reaches zero they keep standing (or playing whatever animation they had); there is no automatic ragdoll, no kill feed, and no "death" event. If you want an actor to fall over or disappear when killed, you implement that yourself — usually by playing a death animation and then calling `actor.Destroy()`.
-- Setting `actor.IsInvulnerable = true` stops `OnPlayerGiveDamageActor` from firing for that actor. The change only takes effect once the actor is restreamed to each player, so set it on creation if possible. Setting it later may not visibly apply until the actor leaves and re-enters a player's stream radius.
-
-```csharp
-[Event]
-public void OnPlayerGiveDamageActor(Player player, Actor actor, float amount, Weapon weapon, BodyPart part)
-{
-    actor.Health -= amount;
-
-    if (actor.Health <= 0f)
-    {
-        actor.ApplyAnimation("PED", "KO_shot_front", 4.1f, false, false, false, true, TimeSpan.FromSeconds(3));
-        actor.Destroy();
-    }
-}
-```
 
 ## Legacy SA-MP NPCs
 

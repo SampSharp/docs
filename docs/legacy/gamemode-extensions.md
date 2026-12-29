@@ -25,7 +25,7 @@ public class ExampleExtension : Extension
 The `IExtension` interface contains three methods:
 
 - `LoadServices`: within this method you can load all services provided by the extension
-- `LoadControllers`: within this method you can load all [controllers](/gamemode-controllers) provided by this extension
+- `LoadControllers`: within this method you can load all [controllers](xref:legacy-gamemode-controllers) provided by this extension
 - `PostLoad`: perform additional actions after all extensions, services and controllers have been loaded
 
 ## Registration
@@ -50,4 +50,4 @@ Extension.Register(new MyExtension());
 
 ## Callbacks
 
-Handling callbacks within an extension works the same as handling them within a game mode, but instead of placing the methods in the game mode, they can be placed within the entry point class of the extension. For more information on callback handling, see [callbacks](/gamemode-callbacks).
+Handling callbacks within an extension works the same as handling them within a game mode, but instead of placing the methods in the game mode, they can be placed within the entry point class of the extension. For more information on callback handling, see [callbacks](xref:legacy-gamemode-callbacks).

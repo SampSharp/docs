@@ -114,7 +114,7 @@ When an event handler is invoked, SampSharp determines how to resolve each param
 **Services** (resolved via dependency injection):
 - Everything else is treated as a service and resolved from the DI container.
 
-This allows handlers to combine event data with injected services flexibly. In the example above, the `OnPlayerBan` handler received a component (`Player`), custom event parameter (`PlayerBanRequest`), and an injected service (`ILogger`)—all resolved automatically.
+This lets a handler combine event data and services. In the example below, the `OnPlayerBan` handler receives a component (`Player`), a custom event parameter (`PlayerBanRequest`) and a service (`ILogger`).
 
 ```csharp
 using SampSharp.Entities;
@@ -202,5 +202,3 @@ public class Startup : IEcsStartup
     // ... other methods
 }
 ```
-
-

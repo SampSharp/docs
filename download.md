@@ -68,6 +68,6 @@ Then follow the [installation steps](#installing).
 
 SampSharp needs .NET, and Microsoft does not offer .NET for 32-bit Linux. Versions made by the community exist, but they are unstable with .NET 10 and later, and .NET 12 removes 32-bit Linux completely.
 
-On Linux, use the 64-bit server above. [Read more about platform support](xref:platform-support#32-bit-linux).
+On Linux, use the 64-bit server above. [Read why](xref:linux-x86).
 
 <script src="/assets/download.js" defer></script>

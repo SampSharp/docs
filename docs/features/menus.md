@@ -69,8 +69,14 @@ public class ShopSystem : ISystem
 }
 ```
 
-Rows are numbered from 0, in the order you added them. The events do not pass the menu, so compare `player.Menu` when you have more than one.
+A menu holds at most 12 rows, and the text of an item at most 31 characters. Rows are numbered from 0, in the order you added them. The events do not pass the menu, so compare `player.Menu` when you have more than one.
 
 The player can still walk while a menu is open. Freeze them with `ToggleControllable(false)`, as above, if the arrow keys should only move through the menu.
 
-See <xref:SampSharp.Entities.SAMP.Menu> for the full API, such as disabling a row.
+A menu can be shown to several players at once, but a player sees only one menu at a time.
+
+## Disabling rows
+
+`DisableRow(2)` greys out the third row, so it cannot be chosen, and `IsRowEnabled(2)` tells whether it still can. `Disable()` does this for the whole menu, see `IsEnabled`.
+
+See <xref:SampSharp.Entities.SAMP.Menu> for the full API.

@@ -1,10 +1,10 @@
 ---
-title: Text draws
+title: Text Draws
 uid: text-draws
 description: "Draw 2D text, sprites and previews on screen, global or per player, including clickable ones."
 ---
 
-# Text draws
+# Text Draws
 
 A text draw is a 2D HUD element rendered on top of the screen — used for scoreboards, custom on-screen labels, menus, sprites, and clickable buttons. SampSharp distinguishes between **global** text draws shared across players (<xref:SampSharp.Entities.SAMP.TextDraw>) and **per-player** text draws (<xref:SampSharp.Entities.SAMP.PlayerTextDraw>), each player drawing their own.
 

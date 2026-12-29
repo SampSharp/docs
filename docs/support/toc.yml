@@ -1,5 +1,6 @@
 items:
 - href: platform-support.md
+- href: linux-x86.md
 - href: migration-guide.md
 - href: troubleshooting.md
 - href: version-mismatch.md

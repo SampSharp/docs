@@ -70,6 +70,14 @@ public class ActorDamageSystem : ISystem
 }
 ```
 
+An actor has no death state. When its health reaches zero it keeps standing, and there is no event or death message. To let it fall or disappear, play an animation or destroy the actor yourself.
+
+Setting `IsInvulnerable` stops `OnPlayerGiveDamageActor` from firing. A player only notices the change when the actor streams in again, so set it when you create the actor.
+
+## Streaming
+
+`OnActorStreamIn` and `OnActorStreamOut` run when an actor appears or disappears for a player. Both pass the actor and that player.
+
 ## Removing an actor
 
 Call `Destroy()` on the component.

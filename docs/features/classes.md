@@ -42,6 +42,36 @@ public void OnPlayerRequestClass(Player player, Class selected)
 }
 ```
 
+`AddPlayerClass` returns the <xref:SampSharp.Entities.SAMP.Class> component of the new class. Attach your own [components](xref:entities-components) to it to keep information such as the name of a faction, and read it here:
+
+```csharp
+public class Faction : Component
+{
+    public string Name { get; set; } = "";
+}
+
+public class FactionSystem : ISystem
+{
+    [Event]
+    public void OnGameModeInit(IServerService server)
+    {
+        var police = server.AddPlayerClass(modelId: 280, spawnPosition: new Vector3(1552, -1675, 16), angle: 90);
+        police.AddComponent<Faction>().Name = "LSPD";
+    }
+
+    [Event]
+    public void OnPlayerRequestClass(Player player, Class selected)
+    {
+        var faction = selected.GetComponent<Faction>();
+
+        if (faction != null)
+            player.GameText($"~y~{faction.Name}", TimeSpan.FromSeconds(2), GameTextStyle.Style3);
+    }
+}
+```
+
+To change the spawn data of a class later, call <xref:SampSharp.Entities.SAMP.Class.SetSpawnData*>.
+
 ## Refusing a spawn
 
 Return `false` from `OnPlayerRequestSpawn` to keep the player on the class selection screen:

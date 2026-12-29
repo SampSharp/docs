@@ -4,7 +4,7 @@ uid: quick-start
 description: "Install the project template, create a gamemode and run it in your IDE or with dotnet run."
 ---
 
-#  Quick Start
+# Quick Start
 
 Welcome to SampSharp! This guide will help you create and run your first gamemode using SampSharp v1.x for open.mp.
 

@@ -1,5 +1,5 @@
 ---
-title: Timers
+title: Timers and Scheduling
 uid: timers
 description: "Run code repeatedly or later with [Timer] and ITimerService."
 ---
@@ -97,17 +97,6 @@ timerService.Start(serviceProvider =>
 ```
 
 This is useful for keeping timers self-contained without field dependencies.
-
-### One-Time Delays
-
-Use `Delay` for one-time scheduled tasks without keeping references:
-
-```csharp
-timerService.Delay(serviceProvider =>
-{
-    Console.WriteLine("This runs once after a delay");
-}, TimeSpan.FromSeconds(10));
-```
 
 ## When to Use Each Approach
 

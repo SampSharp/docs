@@ -30,8 +30,7 @@ SampSharp v1.x was created to overcome fundamental limitations in the legacy cod
 > SampSharp v1.x delivers:
 > 
 > - **open.mp integration**: Built from the ground up to leverage open.mp's component extensibility platform, providing seamless integration with native open.mp features and future updates
-> - **Modern .NET support**: Full support for latest .NET releases (11, 12, etc.) on Windows and Linux
-> - **Better Linux support**: Reliable .NET runtime on Linux x86_64
+> - **Modern .NET support**: New .NET releases on Windows and Linux
 > - **Cleaner architecture**: Built with modern C# and design patterns for easier maintenance and feature development
 
 ## Support Matrix
@@ -66,15 +65,9 @@ SampSharp v1.x runs on the 32-bit (x86) open.mp server on Windows. 64-bit is the
 
 ## 32-bit Linux
 
-SampSharp does not support 32-bit (x86) Linux, because there is no dependable .NET runtime for it:
+SampSharp does not support 32-bit (x86) Linux, because there is no dependable .NET runtime for it. SampSharp v1.x never did, and SampSharp v0.x no longer officially does starting with 0.12. On Linux, use SampSharp v1.x on a 64-bit (x86_64) server.
 
-- Microsoft has never published or officially supported .NET for x86 Linux. The only runtimes are community builds.
-- With .NET 10 and later, these builds are less stable than before.
-- From .NET 12, x86 Linux [is removed from the .NET runtime altogether](https://github.com/dotnet/runtime/issues/136997).
-
-Use SampSharp v1.x on a 64-bit (x86_64) server on Linux instead.
-
-SampSharp v0.x officially supports Windows only, starting with 0.12. It may still run on 32-bit Linux using a community build of .NET 6, with a game mode which targets `net6.0`. Such builds contain bugs, and .NET 6 no longer receives security updates.
+<xref:linux-x86> explains why, how this used to work and what your options are.
 
 ## Migration from Legacy
 

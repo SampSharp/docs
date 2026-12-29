@@ -5,35 +5,33 @@ uid: legacy-production
 
 # Running a Server in Production
 
-When you want to run your game mode on a samp-server you'll need to publish your dotnet project and download/extract the .NET Runtime and SampSharp plugin into your server directory.
-
-## Publishing your Game Mode
-
-In order to compile and gather all required files for your game mode you can use the publish function of dotnet. In Visual Studio, open your project and select `Build -> Publish MyGameMode` and hit Publish. You can also publish your project with the dotnet CLI using `dotnet publish --configuration Release`.
-
-## Installation
+To run your game mode on a server, you publish your project and add the SampSharp plugin and the .NET Runtime to the server folder.
 
 > [!IMPORTANT]
-> Legacy SampSharp officially supports Windows only, see <xref:platform-support>.
+> Legacy SampSharp officially supports Windows only, see <xref:linux-x86>.
 
-- [SA-MP server package](https://sa-mp.mp/downloads/) (extract it anywhere you like)
-- x86 version of the .NET Runtime
+## What You Need
+
+- The [SA-MP server package](https://sa-mp.mp/downloads/), extracted anywhere
 - The SampSharp plugin
+- The x86 (32-bit) .NET Runtime
+- Your published game mode
 
-### .NET Runtime
+## Install the SampSharp Plugin
 
-Download the 32-bit (x86) edition of the .NET 10 Runtime, which needs SampSharp 0.12 or newer. Make sure to download the .NET Runtime binaries, you do not need to download the installer! You can download it from [the .NET 10.0 download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+1. Download `SampSharp-*.zip` from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases/latest) and copy its contents to your server folder.
+2. Add the line `plugins SampSharp` to `server.cfg`.
 
-### Linux (unsupported)
+## Install the .NET Runtime
 
-Microsoft has never released a 32-bit (x86) .NET Runtime for Linux, so SampSharp does not officially support Linux. It may still work with a community build, such as this [.NET 6 runtime](https://deploy.timpotze.nl/packages/runtime_603_20220324.tar.gz). Your game mode must then target `net6.0`.
+Download the **x86 binaries** of the .NET 10 Runtime from the [.NET 10 download page](https://dotnet.microsoft.com/download/dotnet/10.0); you do not need the installer. .NET 10 needs SampSharp 0.12 or newer. Extract them to a folder named `runtime` in your server folder.
 
-### Extracting the .NET Runtime
+## Publish Your Game Mode
 
-Extract the .NET Runtime binaries into a `runtime` folder in your samp-server directory. Create a `gamemode` folder in your server directory where you can store the binaries of your compiled game mode.
+In Visual Studio, select **Build** > **Publish**, or run:
 
-After adding your game mode binaries to the `gamemode` folder you should be able to run the samp-server.
+```powershell
+dotnet publish --configuration Release
+```
 
-### SampSharp plugin
-
-Download the latest SampSharp package (`SampSharp-*.zip`) from the [SampSharp releases page on GitHub](https://github.com/ikkentim/SampSharp/releases/latest) and copy the contents of the folder to your SA-MP server directory. Update the `server.cfg` file to include the SampSharp plugin, you can do this by adding the line `plugins SampSharp` on Windows, or `plugins libSampSharp.so` on Linux.
+Copy the published files to a folder named `gamemode` in your server folder, and start the server.

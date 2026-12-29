@@ -1,10 +1,10 @@
 ---
-title: Gang zones
+title: Gang Zones
 uid: gang-zones
 description: "Create gang zones, show and flash them, and track players entering and leaving."
 ---
 
-# Gang zones
+# Gang Zones
 
 A gang zone is a 2D rectangular overlay on a player's radar (and, when shown, a coloured square on the world map). They are commonly used to mark turf, mission areas, safe zones, or capture points. SampSharp distinguishes between **global** zones visible to any subset of players (<xref:SampSharp.Entities.SAMP.GangZone>) and **per-player** zones bound to a specific owner (<xref:SampSharp.Entities.SAMP.PlayerGangZone>). Both share most of their surface via the common base <xref:SampSharp.Entities.SAMP.BaseGangZone>.
 

@@ -1,10 +1,10 @@
 ---
-title: Text labels
+title: Text Labels
 uid: text-labels
 description: "Place 3D text in the world or attach it to a player or vehicle."
 ---
 
-# Text labels
+# Text Labels
 
 A text label is a piece of text rendered in the 3D world at a fixed position or attached to a moving entity (player or vehicle). They are commonly used for player name tags, item descriptions, signs, and floating labels above objectives. SampSharp distinguishes between **global** labels visible to every player (<xref:SampSharp.Entities.SAMP.TextLabel>) and **per-player** labels visible only to one player (<xref:SampSharp.Entities.SAMP.PlayerTextLabel>).
 

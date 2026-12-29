@@ -29,7 +29,7 @@ loginDialog.Show(player);
 If you want to display a **(tab)list** dialog, you will have to add the items to the list. This can be done using the `.Add(string item)` method, like any other collection.
 For example:
 ``` c#
-var var vehicleList = new ListDialog("vehicle list", "Details", "Cancel");
+var vehicleList = new ListDialog("vehicle list", "Details", "Cancel");
 vehicleList.Add("Infernus");
 vehicleList.Show(player);
 ```
@@ -62,7 +62,7 @@ So, the login dialog would look like this:
 ``` c#
 public void LoginDialog_Response(object sender, DialogResponseEventArgs eventArgs)
 {
-  if (e.DialogButton == DialogButton.Right)
+  if (eventArgs.DialogButton == DialogButton.Right)
   {
     // Player pressed exit or esc. They don't want to log in :(
   }
@@ -88,7 +88,7 @@ However, this class works for both `DIALOG_STYLE_TABLIST_HEADERS` and `DIALOG_ST
 The difference can be observed in the following examples:
 ``` c#
 // This will create a simple tab list.
-var var vehicleList = new TablistDialog("vehicle list", 2, "Details", "Cancel");
+var vehicleList = new TablistDialog("vehicle list", 2, "Details", "Cancel");
 vehicleList.Add(new [] 
 { 
   "Infernus", 
