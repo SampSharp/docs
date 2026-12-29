@@ -38,7 +38,7 @@
     ],
     "resource": [
       {
-        "files": ["docs/**/images/**", "assets/**", "404.html"]
+        "files": ["docs/**/images/**", "assets/**", "404.html", "robots.txt"]
       }
     ],
     "fileMetadata": {
