@@ -57,7 +57,7 @@
       "_appName": "SampSharp",
       "_appLogoPath": "assets/sampsharp.png",
       "_appFaviconPath": "assets/sampsharp.png",
-      "_appFooter": "SampSharp - Copyright © 2015 - 2026 Tim Potze",
+      "_appFooter": "SampSharp - Copyright © 2015 - 2026 Tim Potze · <a href=\"/llms.txt\">llms.txt</a>",
       "_enableSearch": true,
       "_rel": "/",
       "pdf": false,
