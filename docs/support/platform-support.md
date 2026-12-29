@@ -19,9 +19,9 @@ SampSharp v1.x was created to overcome fundamental limitations in the legacy cod
 ### Key Limitations of Legacy (v0.x)
 
 > [!IMPORTANT]
-> The legacy version is tied to 32-bit architecture and older .NET runtimes, which create several constraints:
+> The legacy version is tied to the 32-bit architecture, which creates several constraints:
 > 
-> - **Outdated .NET versions**: Locked to .NET versions that Microsoft no longer actively supports
+> - **32-bit only**: it does not run on 64-bit servers
 > - **No supported .NET on 32-bit Linux**: only unsupported community builds are available, see [32-bit Linux](#32-bit-linux)
 
 ### Advantages of v1.x
@@ -43,9 +43,9 @@ SampSharp v1.x was created to overcome fundamental limitations in the legacy cod
 | open.mp, 64-bit (x86_64) | Windows | ✓ Full | ✗ Unsupported |
 | open.mp, 64-bit (x86_64) | Linux | ✓ Full | ✗ Unsupported |
 | open.mp, 32-bit (x86) | Windows | ◐ Partial ([details](#32-bit-windows)) | ◐ Partial |
-| open.mp, 32-bit (x86) | Linux | ✗ Unsupported ([why](#32-bit-linux)) | ◐ Partial ([details](#32-bit-linux)) |
+| open.mp, 32-bit (x86) | Linux | ✗ Unsupported ([why](#32-bit-linux)) | ✗ Unsupported ([details](#32-bit-linux)) |
 | SA-MP | Windows | ✗ Unsupported | ✓ Full |
-| SA-MP | Linux | ✗ Unsupported | ◐ Partial ([details](#32-bit-linux)) |
+| SA-MP | Linux | ✗ Unsupported | ✗ Unsupported ([details](#32-bit-linux)) |
 
 ### .NET and Frameworks
 
@@ -66,15 +66,15 @@ SampSharp v1.x runs on the 32-bit (x86) open.mp server on Windows. 64-bit is the
 
 ## 32-bit Linux
 
-SampSharp v1.x does not support 32-bit (x86) Linux, because there is no dependable .NET runtime for it:
+SampSharp does not support 32-bit (x86) Linux, because there is no dependable .NET runtime for it:
 
 - Microsoft has never published or officially supported .NET for x86 Linux. The only runtimes are community builds.
 - With .NET 10 and later, these builds are less stable than before.
 - From .NET 12, x86 Linux [is removed from the .NET runtime altogether](https://github.com/dotnet/runtime/issues/136997).
 
-Use a 64-bit (x86_64) server on Linux instead.
+Use SampSharp v1.x on a 64-bit (x86_64) server on Linux instead.
 
-SampSharp v0.x does run on 32-bit Linux, using a community build of .NET 6 or .NET 8. This works in many cases, but these builds contain bugs, and the .NET 8 builds are known to be unstable.
+SampSharp v0.x officially supports Windows only, starting with 0.12. It may still run on 32-bit Linux using a community build of .NET 6, with a game mode which targets `net6.0`. Such builds contain bugs, and .NET 6 no longer receives security updates.
 
 ## Migration from Legacy
 
