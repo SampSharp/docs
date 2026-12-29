@@ -22,7 +22,6 @@ The SampSharp component and libraries read these settings from the `sampsharp` s
 | `sampsharp.directory` | `gamemode` | Folder of your published gamemode, relative to the server folder |
 | `sampsharp.assembly` | `GameMode` | Name of your gamemode assembly, without `.dll` |
 | `sampsharp.environment` | not set | [Environment](#environments) of your gamemode |
-| `sampsharp.disable_crash_handler` | `false` | Turns off the crash handler of the component. On Windows it logs a crash of the server and writes a `.dmp` file; on Linux it does nothing |
 | `sampsharp.entry_point_type` | `SampSharp.Entrypoint` | Type which the component calls. Only change this if you write the entry point yourself |
 | `sampsharp.entry_point_method` | `Initialize` | Method which the component calls on that type |
 
