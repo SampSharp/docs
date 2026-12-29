@@ -1,6 +1,7 @@
 ---
 title: Bindings for Other Components
 uid: custom-components
+description: "Write a C++ proxy and a C# binding to use another open.mp component."
 ---
 
 # Bindings for Other Components

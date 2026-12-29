@@ -1,6 +1,7 @@
 ---
 title: Resolving a Version Mismatch
 uid: version-mismatch
+description: "Fix the error that the SampSharp component and packages do not match."
 ---
 
 # Resolving a Version Mismatch

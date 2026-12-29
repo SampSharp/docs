@@ -14,10 +14,10 @@ This repository contains the source files for the SampSharp documentation. The s
 
 ### Running Locally
 
-1. Install DocFX (one-time setup):
+1. Install DocFX, in the version listed in `dotnet-tools.json`:
 
    ```bash
-   dotnet tool install -g docfx
+   dotnet tool restore
    ```
 
 2. Fetch the SampSharp sources (used to generate the API reference):
@@ -32,10 +32,16 @@ This repository contains the source files for the SampSharp documentation. The s
    cd sampsharp-src && ./build.sh libraries && cd ..
    ```
 
-4. Build and serve the site:
+4. Build the DocFX plugin in `tools/`:
 
    ```bash
-   docfx docfx.json --serve
+   dotnet build tools/SampSharp.Docs.Llms -c Release
+   ```
+
+5. Build and serve the site:
+
+   ```bash
+   dotnet docfx docfx.json --serve
    ```
 
    The site will be available at `http://localhost:8080/`
@@ -59,6 +65,7 @@ All documentation is written in Markdown in the `docs/` folder. For Markdown syn
    ---
    title: Your Page Title
    uid: unique-identifier
+   description: One sentence which says what the page is about.
    ---
    ```
 
@@ -95,6 +102,12 @@ docs/
 │   └── ...
 └── toc.yml                     # Main table of contents
 ```
+
+### Documentation for Language Models
+
+The plugin in `tools/SampSharp.Docs.Llms` publishes every guide and API page as Markdown next to its HTML page, lists the guides in `llms.txt` and concatenates them in `llms-full.txt`. The `description` of a page is used in `llms.txt`, and the build warns when it is missing. Legacy pages are left out. The Markdown of the API reference comes from the second entry under `metadata` in `docfx.json`; keep its sources the same as those of the first.
+
+The DocFX version is pinned in `dotnet-tools.json`. When you change it, set the same version for the `Docfx.*` packages of the plugin.
 
 ### Markdown Tips
 

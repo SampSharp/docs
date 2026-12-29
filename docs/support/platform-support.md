@@ -1,6 +1,7 @@
 ---
 title: Platform & Version Support
 uid: platform-support
+description: "Supported platforms and architectures, and the differences between v1.x and v0.x."
 ---
 
 # Platform & Version Support

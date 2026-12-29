@@ -1,6 +1,7 @@
 ---
 title: Your First Gamemode
 uid: example-first-gamemode
+description: "Tutorial: spawning, a vehicle command and a timer in a first gamemode."
 ---
 
 # Your First Gamemode

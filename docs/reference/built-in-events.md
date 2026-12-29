@@ -1,6 +1,7 @@
 ---
 title: Built-in Events Reference
 uid: built-in-events
+description: "Every event SampSharp dispatches, with the parameters and return value of its handler."
 ---
 
 # Built-in Events Reference

@@ -4,6 +4,7 @@ uid: download
 _layout: landing
 _disableAffix: true
 _disableBreadcrumb: true
+description: "Download the 64-bit or 32-bit open.mp server and SampSharp component, and install them on your own server."
 ---
 
 # Download

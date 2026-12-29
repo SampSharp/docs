@@ -4,3 +4,9 @@ api/**
 !api/index.md
 
 .vscode/
+
+# DocFX plugin
+template/plugins/
+tools/**/bin/
+tools/**/obj/
+obj/

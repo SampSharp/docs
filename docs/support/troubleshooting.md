@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting and FAQ
 uid: troubleshooting
+description: "Solutions when the component, a Pawn script or the .NET runtime fails to load."
 ---
 
 # Troubleshooting and FAQ

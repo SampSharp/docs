@@ -1,6 +1,7 @@
 ---
 title: Events
 uid: events
+description: "Handle events with [Event], return values, custom events and event middleware."
 ---
 
 # Events

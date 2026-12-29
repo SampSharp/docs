@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- DocFX provides these at run time. Keep the Docfx versions equal to the one in dotnet-tools.json. -->
+  <ItemGroup>
+    <PackageReference Include="Docfx.Common" Version="2.82.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Docfx.Plugins" Version="2.82.0" ExcludeAssets="runtime" />
+    <PackageReference Include="System.Composition" Version="10.0.12" ExcludeAssets="runtime" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- DocFX 2.82.0 ships YamlDotNet 18.1.0, which is what runs here, and it only reads files of this repository.
+       Remove this when DocFX is updated to a version with YamlDotNet 18.1.2 or later. -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-r5w3-c3gf-w53h" />
+  </ItemGroup>
+
+  <!-- DocFX loads post processors from the plugins folder of a template. -->
+  <Target Name="CopyToTemplate" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildThisFileDirectory)../../template/plugins" />
+  </Target>
+
+</Project>

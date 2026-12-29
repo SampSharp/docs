@@ -1,6 +1,7 @@
 ---
 title: Examples and Tutorials
 uid: examples
+description: "Tutorials and sample gamemodes."
 ---
 
 # Examples and Tutorials

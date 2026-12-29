@@ -1,6 +1,7 @@
 ---
 title: Dialogs and Menus
 uid: dialogs-menus
+description: "Show dialogs and await the response, and use GTA menus."
 ---
 
 # Dialogs and Menus

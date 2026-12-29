@@ -1,6 +1,7 @@
 ---
 title: Objects
 uid: objects
+description: "Create and move global and player objects and handle object events."
 ---
 
 # Objects

@@ -1,6 +1,7 @@
 ---
 title: Entities and Components
 uid: entities-components
+description: "Create entities and components, build hierarchies, destroy them and check whether they are still alive."
 ---
 
 # Entities and Components

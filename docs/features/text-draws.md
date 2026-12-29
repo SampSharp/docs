@@ -1,6 +1,7 @@
 ---
 title: Text draws
 uid: text-draws
+description: "Draw 2D text, sprites and previews on screen, global or per player, including clickable ones."
 ---
 
 # Text draws

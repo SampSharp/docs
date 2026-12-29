@@ -1,6 +1,7 @@
 ---
 title: The SampSharp.Sdk Package
 uid: sampsharp-sdk
+description: "What the SampSharp.Sdk package contains, how a gamemode runs without a Main method, and how versions work."
 ---
 
 # The SampSharp.Sdk Package

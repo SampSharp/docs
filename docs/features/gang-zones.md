@@ -1,6 +1,7 @@
 ---
 title: Gang zones
 uid: gang-zones
+description: "Create gang zones, show and flash them, and track players entering and leaving."
 ---
 
 # Gang zones

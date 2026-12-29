@@ -13,13 +13,27 @@
         }
       ],
       "dest": "api"
+    },
+    {
+      "src": [
+        {
+          "src": "sampsharp-src",
+          "files": [
+            "build/bin/SampSharp.OpenMp.Entities.Commands/Release/net10.0/SampSharp.OpenMp.Entities.Commands.dll",
+            "build/bin/SampSharp.OpenMp.Entities/Release/net10.0/SampSharp.OpenMp.Entities.dll",
+            "build/bin/SampSharp.OpenMp.Core/Release/net10.0/SampSharp.OpenMp.Core.dll"
+          ]
+        }
+      ],
+      "dest": "obj/api-markdown",
+      "outputFormat": "markdown"
     }
   ],
   "build": {
     "content": [
       {
         "files": ["**/*.{md,yml}"],
-        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**"]
+        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**", "tools/**", "obj/**", "AGENTS.md", "README.md"]
       }
     ],
     "resource": [
@@ -37,12 +51,13 @@
       "priority": 0.5,
       "changefreq": "weekly"
     },
+    "postProcessors": ["ExtractSearchIndex", "LlmsPostProcessor"],
     "globalMetadata": {
       "_appTitle": "SampSharp",
       "_appName": "SampSharp",
       "_appLogoPath": "assets/sampsharp.png",
       "_appFaviconPath": "assets/sampsharp.png",
-      "_appFooter": "SampSharp - Copyright © 2015 - 2026 Tim Potze",
+      "_appFooter": "SampSharp - Copyright © 2015 - 2026 Tim Potze · <a href=\"/llms.txt\">llms.txt</a>",
       "_enableSearch": true,
       "_rel": "/",
       "pdf": false,

@@ -1,6 +1,7 @@
 ---
 title: Startup
 uid: startup
+description: "The IEcsStartup class: enabling Entities, registering services and configuring the host."
 ---
 
 # Startup

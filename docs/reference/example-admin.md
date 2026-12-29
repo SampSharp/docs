@@ -1,6 +1,7 @@
 ---
 title: Admin Commands
 uid: example-admin
+description: "Tutorial: commands with a permission check and an admin panel."
 ---
 
 # Admin Commands

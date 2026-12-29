@@ -1,6 +1,7 @@
 ---
 title: Advanced Topics
 uid: advanced-topics
+description: "Overview of async code, the open.mp API and custom bindings."
 ---
 
 # Advanced Topics

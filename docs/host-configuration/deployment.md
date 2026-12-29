@@ -1,6 +1,7 @@
 ---
 title: Deployment
 uid: deployment
+description: "Run your gamemode on a server or in a Docker image."
 ---
 
 # Deployment

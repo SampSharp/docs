@@ -1,6 +1,7 @@
 ---
 title: Using the open.mp API
 uid: openmp-api
+description: "Use the open.mp API below SampSharp.Entities for what Entities does not offer."
 ---
 
 # Using the open.mp API

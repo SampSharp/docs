@@ -1,6 +1,7 @@
 ---
 title: Sounds and Music
 uid: audio
+description: "Play game sounds and audio streams to players."
 ---
 
 # Sounds and Music

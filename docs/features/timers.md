@@ -1,6 +1,7 @@
 ---
 title: Timers
 uid: timers
+description: "Run code repeatedly or later with [Timer] and ITimerService."
 ---
 
 # Timers and Scheduling

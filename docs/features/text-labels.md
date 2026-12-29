@@ -1,6 +1,7 @@
 ---
 title: Text labels
 uid: text-labels
+description: "Place 3D text in the world or attach it to a player or vehicle."
 ---
 
 # Text labels

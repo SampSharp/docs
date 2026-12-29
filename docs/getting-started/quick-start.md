@@ -1,6 +1,7 @@
 ---
 title: Quick Start
 uid: quick-start
+description: "Install the project template, create a gamemode and run it in your IDE or with dotnet run."
 ---
 
 #  Quick Start
