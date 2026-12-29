@@ -105,7 +105,7 @@ Without any of these, the environment is `Production`.
 
 For example, to switch between local and production settings, add `appsettings.Development.json` and `appsettings.Production.json` next to your gamemode assembly, then set `sampsharp.environment` to `Development` or `Production` in `config.json` (or set the `DOTNET_ENVIRONMENT` environment variable when launching the server).
 
-The [server which comes with your project](xref:development-server) sets `sampsharp.environment` to `Development`. That takes precedence over the environment variables, so to run it in another environment, add your own `config.json` to the `openmp` folder of your project.
+The [server which comes with your project](xref:development-server) sets `sampsharp.environment` to `Development`. That takes precedence over the environment variables, so to run it in another environment, [set `OpenMpEnvironment`](xref:development-server#environment) in your project file.
 
 The `appsettings` files have to end up next to your gamemode assembly. Add this to your project file to copy them when you build or publish:
 
