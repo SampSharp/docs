@@ -303,11 +303,11 @@ Multiple tags can be applied to the same command. Tags are typically used by cus
 ```csharp
 public class MyPermissionChecker : IPermissionChecker
 {
-    public bool HasPermission(Player player, CommandDefinition command)
+    public bool? HasPermission(Player player, CommandDefinition command)
     {
         var permission = command.GetTag("permission");
         if (permission == null)
-            return true; // No permission requirement
+            return null; // No permission requirement, nothing to decide
         
         return HasPlayerPermission(player, permission);
     }
@@ -329,17 +329,19 @@ public void BanCommand(Player player, Player target)
 
 ### Permission Checking
 
-Implement <xref:SampSharp.Entities.SAMP.Commands.IPermissionChecker> to define custom permission logic for player commands. The default implementation allows all commands.
+Implement <xref:SampSharp.Entities.SAMP.Commands.IPermissionChecker> to define custom permission logic for player commands. Without a permission checker, every command is allowed.
+
+A checker returns `true` to allow a command, `false` to deny it, or `null` if it has no opinion about the command.
 
 ```csharp
 public class MyPermissionChecker : IPermissionChecker
 {
-    public bool HasPermission(Player player, CommandDefinition command)
+    public bool? HasPermission(Player player, CommandDefinition command)
     {
         // Check if the command has a "permission" tag
         var permission = command.GetTag("permission");
         if (permission == null)
-            return true; // No permission requirement
+            return null; // Not handled by this checker
 
         // Check your permission system
         return player.IsAdmin || HasPlayerPermission(player, permission);
@@ -353,12 +355,24 @@ public class MyPermissionChecker : IPermissionChecker
 }
 ```
 
-Register your custom permission checker in your startup class to replace the default:
+Register your permission checker in your startup class:
 
 ```csharp
-services.RemoveAll(typeof(IPermissionChecker));
 services.AddSingleton<IPermissionChecker, MyPermissionChecker>();
 ```
+
+#### Multiple permission checkers
+
+You can register any number of permission checkers, for example one for each feature of your game mode:
+
+```csharp
+services.AddSingleton<IPermissionChecker, AdminPermissionChecker>();
+services.AddSingleton<IPermissionChecker, VipPermissionChecker>();
+```
+
+The checkers are consulted in the order in which they were registered. The first one which returns `true` or `false` decides, and the remaining checkers are not consulted. If all of them return `null`, the player may use the command.
+
+Return `null` for every command a checker is not responsible for. A checker which returns `true` for those commands keeps the checkers after it from denying them.
 
 ## Return Values
 

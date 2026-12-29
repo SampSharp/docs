@@ -33,28 +33,27 @@ namespace AdminExample;
 
 public class AdminPermissionChecker : IPermissionChecker
 {
-    public bool HasPermission(Player player, CommandDefinition command)
+    public bool? HasPermission(Player player, CommandDefinition command)
     {
-        // Commands without the tag are for everyone
+        // This checker has no opinion about commands without the tag
         if (!command.Tags.Any(tag => tag.Key == "permission" && tag.Value == "admin"))
-            return true;
+            return null;
 
         return player.IsAdmin;
     }
 }
 ```
 
-Register it in `Startup.cs`, instead of the default checker:
+Register it in `Startup.cs`:
 
 ```csharp
 public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
 {
-    services.RemoveAll(typeof(IPermissionChecker));
     services.AddSingleton<IPermissionChecker, AdminPermissionChecker>();
 }
 ```
 
-`RemoveAll` is in the `Microsoft.Extensions.DependencyInjection.Extensions` namespace.
+A command is allowed when no checker objects to it, so commands without the tag are for everyone. You can register [more than one checker](xref:commands#multiple-permission-checkers).
 
 ## 2. A panel
 
