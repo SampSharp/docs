@@ -8,6 +8,9 @@ uid: legacy-configure-legacy-sampsharp
 ## Overview
 This guide explains how to configure and debug legacy SampSharp (v0.x) for SA-MP servers. It covers setting up the plugin, .NET runtime, and Visual Studio for starting and debugging your game mode. These instructions are for legacy SampSharp only.
 
+> [!NOTE]
+> Legacy SampSharp officially supports Windows only, see <xref:platform-support>. These instructions use .NET 10, which needs SampSharp 0.12 or newer. Your game mode can target `net10.0` or `net6.0`.
+
 ## Prerequisites
 You will need:
 - [Visual Studio](https://visualstudio.microsoft.com/downloads/) (2022 or newer, Community edition is free)
@@ -15,7 +18,7 @@ You will need:
 
 ## Installing SampSharp Plugin and .NET Runtime
 1. Download the latest `SampSharp-{version}.zip` from the [SampSharp releases page](https://github.com/ikkentim/SampSharp/releases/latest) and extract to your SA-MP server directory.
-2. Download the latest **x86 binaries release** of the .NET Runtime from the [.NET 6.0 download page](https://dotnet.microsoft.com/en-us/download/dotnet) and extract to a new folder named `runtime` in your SA-MP server directory.
+2. Download the latest **x86 binaries release** of the .NET Runtime from the [.NET 10.0 download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and extract to a new folder named `runtime` in your SA-MP server directory.
   ![x86 of .NET Runtime](images/download-dotnet-windows.png)
 3. Open `server.cfg` in your SA-MP server directory and update:
   - Add: `plugins SampSharp`
@@ -25,7 +28,7 @@ You will need:
   Example configuration:
 
 - Download the latest `SampSharp-{version}.zip` from the [SampSharp releases page on GitHub](https://github.com/ikkentim/SampSharp/releases/latest) page and extract its contents to your SA-MP server directory
-- Download the latest <u>x86 binaries release</u> of the .NET Runtime from the [.NET 6.0 download page](https://dotnet.microsoft.com/en-us/download/dotnet) and extract its contents to a new folder named `runtime` in your SA-MP server directory.  
+- Download the latest <u>x86 binaries release</u> of the .NET Runtime from the [.NET 10.0 download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and extract its contents to a new folder named `runtime` in your SA-MP server directory.  
 ![x86 of .NET Runtime](images/download-dotnet-windows.png)
 - Open the `server.cfg` file in your SA-MP server directory with your favorite text editor and update the following values:
   - Add the line `plugins SampSharp`

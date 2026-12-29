@@ -13,17 +13,20 @@ In order to compile and gather all required files for your game mode you can use
 
 ## Installation
 
+> [!IMPORTANT]
+> Legacy SampSharp officially supports Windows only, see <xref:platform-support>.
+
 - [SA-MP server package](https://sa-mp.mp/downloads/) (extract it anywhere you like)
 - x86 version of the .NET Runtime
 - The SampSharp plugin
 
-### .NET Runtime (Windows)
+### .NET Runtime
 
-For Windows you can simply download a 32-bit (x86) edition of a recent version of the .NET Runtime. Make sure to download the .NET Runtime binaries, you do not need to download the installer! You can download it from [the .NET Core download page](https://dotnet.microsoft.com/download/dotnet-core).
+Download the 32-bit (x86) edition of the .NET 10 Runtime, which needs SampSharp 0.12 or newer. Make sure to download the .NET Runtime binaries, you do not need to download the installer! You can download it from [the .NET 10.0 download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 
-### .NET Runtime (Linux)
+### Linux (unsupported)
 
-Microsoft has not yet officially released 32-bit binaries of .NET Core for Linux. A pre-build a version of the 32-bit .NET Core Run for Linux which can [be downloaded from this website](https://deploy.timpotze.nl/packages/runtime_603_20220324.tar.gz).
+Microsoft has never released a 32-bit (x86) .NET Runtime for Linux, so SampSharp does not officially support Linux. It may still work with a community build, such as this [.NET 6 runtime](https://deploy.timpotze.nl/packages/runtime_603_20220324.tar.gz). Your game mode must then target `net6.0`.
 
 ### Extracting the .NET Runtime
 
@@ -33,4 +36,4 @@ After adding your game mode binaries to the `gamemode` folder you should be able
 
 ### SampSharp plugin
 
-Download the latest SampSharp package (`SampSharp-*.zip`) from the [SampSharp releases page on GitHub](https://github.com/ikkentim/SampSharp/releases/latest) and copy the contents of the folder to your SA-MP server directory. Update the `server.cfg` file to include the SampSharp plugin, you can do this by adding the line `plugins SampSharp` on Windows or `plugins libSampSharp.so` on Linux.
+Download the latest SampSharp package (`SampSharp-*.zip`) from the [SampSharp releases page on GitHub](https://github.com/ikkentim/SampSharp/releases/latest) and copy the contents of the folder to your SA-MP server directory. Update the `server.cfg` file to include the SampSharp plugin, you can do this by adding the line `plugins SampSharp` on Windows, or `plugins libSampSharp.so` on Linux.
