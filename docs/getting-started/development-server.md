@@ -37,6 +37,18 @@ Windows may then ask you to allow the server through the firewall. You also need
 
 A `network.bind` in your own [`openmp/config.json`](#configuration) is used instead of the default. `OpenMpBind` takes precedence over both.
 
+## Changing the Port
+
+The server listens on port `7777`. Set `OpenMpPort` to use another port, for example to run two servers next to each other:
+
+```xml
+<PropertyGroup>
+    <OpenMpPort>7778</OpenMpPort>
+</PropertyGroup>
+```
+
+It takes precedence over `network.port` in your own [`openmp/config.json`](#configuration). Without `OpenMpPort`, the port of that file is used.
+
 ## Adding Your Own Files
 
 Create a folder named `openmp` in your project. Its contents are copied over the server on every build, so it follows the layout of a server folder:
@@ -148,7 +160,7 @@ You can run your gamemode on a server you installed yourself, for example becaus
    </Project>
    ```
 
-The server now runs where it is: nothing is copied to it, so the `openmp` folder and `OpenMpComponent` items are not used, and you manage its `config.json` and components yourself. It listens on the address of its own `config.json`, unless you set `OpenMpBind`. The `.user` file holds a path on your machine, so do not commit it.
+The server now runs where it is: nothing is copied to it, so the `openmp` folder and `OpenMpComponent` items are not used, and you manage its `config.json` and components yourself. It listens on the address of its own `config.json`, unless you set `OpenMpBind`. The same goes for the port and `OpenMpPort`. The `.user` file holds a path on your machine, so do not commit it.
 
 > [!NOTE]
 > Visual Studio Code does not read this setting. Change `program` and `cwd` in `.vscode/launch.json` to your server as well.
@@ -162,5 +174,6 @@ To run a gamemode on a server without your project, such as in production, see <
 | `OpenMpPlatform` | Property | `win-x64` (default on Windows), `win-x86` or `linux-x64` (default on Linux) |
 | `OpenMpServerDir` | Property | Folder of your own server, instead of the one from the package |
 | `OpenMpBind` | Property | Address the server listens on, `127.0.0.1` by default. With your own server it is only passed when you set it |
+| `OpenMpPort` | Property | Port the server listens on. Without it, the server uses its `config.json`, or `7777` |
 | `OpenMpOverlayDir` | Property | Folder which is copied over the server, `openmp\` in your project by default. End it with a slash |
 | `OpenMpComponent` | Item | Extra component files to copy to the server |
