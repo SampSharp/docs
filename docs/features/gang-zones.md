@@ -6,7 +6,7 @@ description: "Create gang zones, show and flash them, and track players entering
 
 # Gang Zones
 
-A gang zone is a 2D rectangular overlay on a player's radar (and, when shown, a coloured square on the world map). They are commonly used to mark turf, mission areas, safe zones, or capture points. SampSharp distinguishes between **global** zones visible to any subset of players (<xref:SampSharp.Entities.SAMP.GangZone>) and **per-player** zones bound to a specific owner (<xref:SampSharp.Entities.SAMP.PlayerGangZone>). Both share most of their surface via the common base <xref:SampSharp.Entities.SAMP.BaseGangZone>.
+A gang zone is a 2D rectangular overlay on a player's radar (and, when shown, a coloured square on the world map). They are commonly used to mark turf, mission areas, safe zones, or capture points. SampSharp distinguishes between **global** zones visible to any subset of players (<xref:SampSharp.Entities.SAMP.GangZone>) and **per-player** zones bound to a specific owner (<xref:SampSharp.Entities.SAMP.PlayerGangZone>). Their position and color are defined by the common base <xref:SampSharp.Entities.SAMP.BaseGangZone>.
 
 > [!NOTE]
 > Creating a gang zone does not make it visible. You must call `Show()` (for everyone) or `Show(player)` for it to appear on the radar.
@@ -32,7 +32,7 @@ The boundary is updatable at runtime via `SetPosition(min, max)`.
 
 ## Showing, hiding, and flashing
 
-Gang zones are visible per-player. `Show()` / `Hide()` apply to every connected player; the overloads taking a `Player` operate on one player only:
+A <xref:SampSharp.Entities.SAMP.GangZone> can be shown to any number of players. `Show()` / `Hide()` apply to every connected player; the overloads taking a `Player` operate on one player only:
 
 ```csharp
 zone.Show();                    // show to everyone
@@ -70,6 +70,16 @@ public void OnPlayerSpawn(Player player, IWorldService worldService)
 worldService.CreatePlayerGangZone(owner: player, min: a, max: b, parent: player);
 ```
 
+The methods of a `PlayerGangZone` apply to its owner and take no player:
+
+```csharp
+personal.Flash(Color.Yellow);
+personal.StopFlash();
+personal.Hide();
+```
+
+Its state is read with `IsShown()`, `IsFlashing()` and `GetFlashingColor()`.
+
 ## Enter / leave tracking
 
 Gang zone enter and leave events are **opt-in** — they do not fire by default. Register the zone for containment checking via <xref:SampSharp.Entities.SAMP.IWorldService.UseGangZoneCheck*>:
@@ -106,7 +116,7 @@ public class TerritorySystem : ISystem
 
 Per-player zones dispatch under different event names: `OnPlayerEnterPlayerGangZone(Player, PlayerGangZone)` and `OnPlayerLeavePlayerGangZone(Player, PlayerGangZone)`.
 
-`BaseGangZone.IsPlayerInside(player)` returns the current containment state, but only for zones registered with `UseGangZoneCheck` — otherwise it is always `false`.
+`GangZone.IsPlayerInside(player)` and `PlayerGangZone.IsPlayerInside()` return the current containment state, but only for zones registered with `UseGangZoneCheck` — otherwise it is always `false`.
 
 ## Click events
 

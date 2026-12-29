@@ -98,6 +98,86 @@ public class ConnectionSystem : ISystem, IPlayerConnectEventHandler, IDisposable
 }
 ```
 
+## Network packets and RPCs
+
+open.mp lets you read, change, block and send the packets and RPCs which the server exchanges with its players. Their data is a <xref:SampSharp.OpenMp.Core.Api.NetworkBitStream>.
+
+SampSharp does not define the IDs and layouts of the packets and RPCs. They are part of the network protocol, which you can look up in the [netcode of the open.mp server](https://github.com/openmultiplayer/open.mp/tree/master/Shared/NetCode).
+
+> [!WARNING]
+> The data which a client sends is not validated. Check the result of every read and every value you read. A bit stream which is passed to a handler is only valid until the handler returns, so do not keep it.
+
+### Receiving
+
+Implement <xref:SampSharp.OpenMp.Core.Api.ISingleNetworkInEventHandler> and register it for one RPC or packet ID on a network. Return `false` to stop the server from handling what was received.
+
+This system reads the RPC with which a client sends a chat message:
+
+```csharp
+using SampSharp.OpenMp.Core.Api;
+
+public class ChatRpcSystem : ISystem, ISingleNetworkInEventHandler, IDisposable
+{
+    private const int ChatRpc = 101;
+
+    private readonly IIndexedEventDispatcher<ISingleNetworkInEventHandler> _dispatcher;
+
+    public ChatRpcSystem(SampSharpEnvironment environment)
+    {
+        // The network of the SA-MP clients.
+        var network = environment.Core.GetNetworks().First(x => x.GetNetworkType() == ENetworkType.RakNetLegacy);
+
+        _dispatcher = network.GetPerRPCInEventDispatcher();
+        _dispatcher.AddEventHandler(this, ChatRpc);
+    }
+
+    public bool OnReceive(IPlayer peer, NetworkBitStream bs)
+    {
+        if (!bs.ReadString8(out var message))
+        {
+            return false;
+        }
+
+        Console.WriteLine($"{peer.GetName()} sent {message}");
+        return true;
+    }
+
+    public void Dispose()
+    {
+        _dispatcher.RemoveEventHandler(this, ChatRpc);
+    }
+}
+```
+
+For packets, use `GetPerPacketInEventDispatcher()`. To see what the server sends, implement <xref:SampSharp.OpenMp.Core.Api.ISingleNetworkOutEventHandler> and use `GetPerRPCOutEventDispatcher()` or `GetPerPacketOutEventDispatcher()`. To handle all IDs with one handler, use <xref:SampSharp.OpenMp.Core.Api.INetworkInEventHandler> with `GetInEventDispatcher()`, or <xref:SampSharp.OpenMp.Core.Api.INetworkOutEventHandler> with `GetOutEventDispatcher()`.
+
+### Sending
+
+Create a bit stream, write the data in the order the protocol expects and send it to a player. This sends the RPC which shows a message in the chat:
+
+```csharp
+using SampSharp.OpenMp.Core.Api;
+
+public class RawMessageSystem : ISystem
+{
+    private const int ClientMessageRpc = 93;
+    private const int SyncRpcChannel = 2; // OrderingChannel_SyncRPC of the open.mp SDK
+
+    [PlayerCommand]
+    public void Raw(Player player)
+    {
+        using var data = NetworkBitStream.Create();
+        data.Stream.Write(0xFFFF00FFu);          // color (RGBA)
+        data.Stream.WriteString32("Hello!");     // message
+
+        IPlayer native = player;
+        native.SendRPC(ClientMessageRpc, data.Stream, SyncRpcChannel);
+    }
+}
+```
+
+A packet has its ID in the data: write it as a `byte` first and send it with `SendPacket`. <xref:SampSharp.OpenMp.Core.Api.NetworkBitStream> also has readers and writers for the compressed types of the protocol.
+
 ## A gamemode without SampSharp.Entities
 
 You can also write a gamemode on this layer only. Implement <xref:SampSharp.OpenMp.Core.IStartup> instead of `IEcsStartup`:

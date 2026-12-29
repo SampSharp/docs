@@ -94,6 +94,22 @@ When multiple systems register handlers for the same event, **all handlers are a
 - The **last non-default return value** is the final result.
 - If all handlers return the default value (or there are no handlers), the default is used.
 
+An `async` handler which returns `Task<bool>` only affects the result if its task has completed by the time the handler returns. The server does not wait for a task which is still running, so decide on the result before the first `await` which suspends the method:
+
+```csharp
+[Event]
+public async Task<bool> OnPlayerText(Player player, string message, IChatLog chatLog)
+{
+    if (message.StartsWith('!'))
+    {
+        return false; // blocks the message: nothing was awaited yet
+    }
+
+    await chatLog.WriteAsync(player.Name, message);
+    return false; // too late to block the message, if the write did not finish immediately
+}
+```
+
 ## Dispatching Custom Events
 
 For advanced scenarios, you can dispatch custom events using <xref:SampSharp.Entities.IEventDispatcher>. When dispatching, pass entities as <xref:SampSharp.Entities.EntityId> values, not as components.

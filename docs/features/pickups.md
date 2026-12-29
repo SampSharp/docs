@@ -6,7 +6,7 @@ description: "Create pickups for everyone or one player and handle picking them 
 
 # Pickups
 
-A pickup is a static collectible placed in the world — health and armor packs, weapons, scripted markers, and so on. SampSharp distinguishes between **global** pickups visible to everyone (<xref:SampSharp.Entities.SAMP.Pickup>) and **per-player** pickups visible to (and collectible by) only their owner (<xref:SampSharp.Entities.SAMP.PlayerPickup>). Both components share the same surface, exposed by their common base <xref:SampSharp.Entities.SAMP.BasePickup>.
+A pickup is a static collectible placed in the world — health and armor packs, weapons, scripted markers, and so on. SampSharp distinguishes between **global** pickups visible to everyone (<xref:SampSharp.Entities.SAMP.Pickup>) and **per-player** pickups visible to (and collectible by) only their owner (<xref:SampSharp.Entities.SAMP.PlayerPickup>). What both can do is defined by their common base <xref:SampSharp.Entities.SAMP.BasePickup>.
 
 ## Creating a pickup
 
@@ -103,26 +103,37 @@ A handler declares all of these parameters in this order, see <xref:events>. The
 
 ## Manipulating pickups
 
-`BasePickup` exposes a handful of properties and methods shared between `Pickup` and `PlayerPickup`:
+`Pickup` and `PlayerPickup` share these members of `BasePickup`:
 
 ```csharp
 // Change the appearance or behaviour at runtime
 pickup.SetModel(1242);
 pickup.SetType(PickupType.ShowNearAndRespawnWhenPickup);
 
-// Per-player visibility
-pickup.SetHiddenForPlayer(player, hidden: true);
-if (pickup.IsHiddenForPlayer(player)) { /* ... */ }
-
-// Force streaming
-pickup.StreamOutForPlayer(player);
-pickup.StreamInForPlayer(player);
-
 // Move silently (no visual update)
 pickup.SetPositionNoUpdate(new Vector3(2020, -1500, 13));
 ```
 
-See <xref:SampSharp.Entities.SAMP.BasePickup> for the full API.
+A `Pickup` can be hidden or streamed for one player at a time:
+
+```csharp
+pickup.SetHiddenForPlayer(player, hidden: true);
+if (pickup.IsHiddenForPlayer(player)) { /* ... */ }
+
+pickup.StreamOutForPlayer(player);
+pickup.StreamInForPlayer(player);
+if (pickup.IsStreamedInForPlayer(player)) { /* ... */ }
+```
+
+A `PlayerPickup` already belongs to one player, so its methods take no player:
+
+```csharp
+playerPickup.StreamOut();
+playerPickup.StreamIn();
+if (playerPickup.IsStreamedIn()) { /* ... */ }
+```
+
+See <xref:SampSharp.Entities.SAMP.Pickup> and <xref:SampSharp.Entities.SAMP.PlayerPickup> for the full API.
 
 ## Lifetime
 
