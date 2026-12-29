@@ -8,7 +8,8 @@ namespace SampSharp.Docs.Llms;
 
 /// <summary>
 /// Publishes the documentation in a form which is easy to read for language models: a Markdown file next to every
-/// guide, an index in llms.txt and all guides in llms-full.txt. It also removes the legacy pages from the sitemap.
+/// guide and API page, an index in llms.txt and all guides in llms-full.txt. It also removes the legacy pages from the
+/// sitemap.
 /// </summary>
 [Export(nameof(LlmsPostProcessor), typeof(IPostProcessor))]
 public class LlmsPostProcessor : IPostProcessor
@@ -41,7 +42,12 @@ public class LlmsPostProcessor : IPostProcessor
             .Select(file => Page.Read(manifest.SourceBasePath, file))
             .ToDictionary(page => page.HtmlPath, StringComparer.Ordinal);
 
-        var converter = new MarkdownConverter(site, XrefMap.Read(outputFolder), pages.Keys.ToHashSet(StringComparer.Ordinal));
+        var xrefs = XrefMap.Read(outputFolder);
+        var namespaces = WriteApiReference(manifest, outputFolder, site, xrefs, cancellationToken);
+        var apiPages = namespaces.Count > 0;
+        var markdownPages = pages.Keys.Concat(namespaces.SelectMany(n => n.Value)).ToHashSet(StringComparer.Ordinal);
+
+        var converter = new MarkdownConverter(site, xrefs, markdownPages);
         var sections = TableOfContents.Sections(outputFolder, pages);
 
         var index = new StringBuilder(Introduction).Append('\n');
@@ -74,13 +80,23 @@ public class LlmsPostProcessor : IPostProcessor
             }
         }
 
+        if (apiPages)
+        {
+            index.Append("\n## API reference\n\n");
+
+            foreach (var name in namespaces.Keys)
+            {
+                var url = new Uri(site, $"api/{name}.md").AbsoluteUri;
+                index.Append($"- [{name}]({url}): the types in this namespace, one page per type.\n");
+            }
+        }
+
         index.Append(
             $"""
 
             ## Optional
 
-            - [All guides in one file]({new Uri(site, "llms-full.txt")}): the pages above, concatenated.
-            - [API reference]({new Uri(site, "api/index.html")}): HTML, one page per type, for example {new Uri(site, "api/SampSharp.Entities.SAMP.Player.html")}.
+            - [All guides in one file]({new Uri(site, "llms-full.txt")}): the guides above, concatenated.
             - [Legacy documentation]({new Uri(site, "docs/legacy/index.html")}): SampSharp v0.x for SA-MP only.
 
             """.ReplaceLineEndings("\n"));
@@ -91,6 +107,46 @@ public class LlmsPostProcessor : IPostProcessor
         RemoveLegacyFromSitemap(manifest);
 
         return manifest;
+    }
+
+    // Returns the HTML paths of the published API pages, per namespace.
+    private static SortedDictionary<string, List<string>> WriteApiReference(
+        Manifest manifest, string outputFolder, Uri site, XrefMap xrefs, CancellationToken cancellationToken)
+    {
+        var namespaces = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
+        var source = Path.Combine(manifest.SourceBasePath, ApiReference.SourceFolder);
+
+        // Only the types which have an HTML page, so files which an earlier build left behind are ignored.
+        foreach (var file in manifest.Files.Where(f => f.Type == "ManagedReference"))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var htmlPath = file.Output[".html"].RelativePath.Replace('\\', '/');
+            var sourcePath = Path.Combine(source, Path.GetFileNameWithoutExtension(htmlPath) + ".md");
+            if (!File.Exists(sourcePath))
+            {
+                Logger.LogWarning($"llms: there is no Markdown for {htmlPath} in {ApiReference.SourceFolder}.");
+                continue;
+            }
+
+            var markdown = ApiReference.Convert(File.ReadAllText(sourcePath), site, xrefs);
+            Write(outputFolder, Path.ChangeExtension(htmlPath, ".md"), markdown);
+
+            var name = Path.GetFileNameWithoutExtension(htmlPath);
+            if (markdown.StartsWith("# Namespace ", StringComparison.Ordinal))
+            {
+                GetOrAdd(name).Add(htmlPath);
+            }
+            else
+            {
+                var line = markdown.Split('\n').FirstOrDefault(l => l.StartsWith("Namespace: [", StringComparison.Ordinal));
+                GetOrAdd(line?.Split('[', ']')[1] ?? name).Add(htmlPath);
+            }
+        }
+
+        return namespaces;
+
+        List<string> GetOrAdd(string name) => namespaces.TryGetValue(name, out var list) ? list : namespaces[name] = [];
     }
 
     // The home page is HTML only, and api/index.md is an introduction to the generated reference.

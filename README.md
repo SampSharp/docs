@@ -105,7 +105,7 @@ docs/
 
 ### Documentation for Language Models
 
-The plugin in `tools/SampSharp.Docs.Llms` publishes every guide as Markdown next to its HTML page, lists them in `llms.txt` and concatenates them in `llms-full.txt`. The `description` of a page is used in `llms.txt`, and the build warns when it is missing. Legacy pages and the API reference are left out.
+The plugin in `tools/SampSharp.Docs.Llms` publishes every guide and API page as Markdown next to its HTML page, lists the guides in `llms.txt` and concatenates them in `llms-full.txt`. The `description` of a page is used in `llms.txt`, and the build warns when it is missing. Legacy pages are left out. The Markdown of the API reference comes from the second entry under `metadata` in `docfx.json`; keep its sources the same as those of the first.
 
 The DocFX version is pinned in `dotnet-tools.json`. When you change it, set the same version for the `Docfx.*` packages of the plugin.
 

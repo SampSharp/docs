@@ -9,3 +9,4 @@ api/**
 template/plugins/
 tools/**/bin/
 tools/**/obj/
+obj/

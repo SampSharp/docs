@@ -5,7 +5,7 @@ using Docfx.Common;
 namespace SampSharp.Docs.Llms;
 
 /// <summary>Turns DocFX flavoured Markdown into Markdown which can be read on its own.</summary>
-internal sealed partial class MarkdownConverter(Uri site, XrefMap xrefs, IReadOnlySet<string> guides)
+internal sealed partial class MarkdownConverter(Uri site, XrefMap xrefs, IReadOnlySet<string> markdownPages)
 {
     public string Convert(Page page)
     {
@@ -108,15 +108,21 @@ internal sealed partial class MarkdownConverter(Uri site, XrefMap xrefs, IReadOn
         }
 
         var path = target.Href.Split('#')[0];
-        var isGuide = guides.Contains(path);
-        var href = isGuide ? Path.ChangeExtension(target.Href.Split('#')[0], ".md") : target.Href;
+        var hasMarkdown = markdownPages.Contains(path);
+        var isApi = path.StartsWith("api/", StringComparison.Ordinal);
+        var href = target.Href;
 
-        if (anchor.Length > 0)
+        if (hasMarkdown)
         {
-            href = href.Split('#')[0] + anchor;
+            // The Markdown of the API reference has no anchors, so a link to a member goes to the page of its type.
+            href = Path.ChangeExtension(path, ".md") + (isApi ? "" : anchor);
+        }
+        else if (anchor.Length > 0)
+        {
+            href = path + anchor;
         }
 
-        return (target.Name, new Uri(site, href).AbsoluteUri, isGuide);
+        return (target.Name, new Uri(site, href).AbsoluteUri, hasMarkdown && !isApi);
     }
 
     // Makes links absolute, so they still work in llms-full.txt, and points links between guides at the Markdown.
@@ -137,7 +143,7 @@ internal sealed partial class MarkdownConverter(Uri site, XrefMap xrefs, IReadOn
 
         var htmlPath = Path.ChangeExtension(path, ".html");
         return path.EndsWith(".md", StringComparison.Ordinal)
-            ? new Uri(site, (guides.Contains(htmlPath) ? path : htmlPath) + url.Fragment).AbsoluteUri
+            ? new Uri(site, (markdownPages.Contains(htmlPath) ? path : htmlPath) + url.Fragment).AbsoluteUri
             : url.AbsoluteUri;
     }
 

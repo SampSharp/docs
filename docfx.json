@@ -13,13 +13,27 @@
         }
       ],
       "dest": "api"
+    },
+    {
+      "src": [
+        {
+          "src": "sampsharp-src",
+          "files": [
+            "build/bin/SampSharp.OpenMp.Entities.Commands/Release/net10.0/SampSharp.OpenMp.Entities.Commands.dll",
+            "build/bin/SampSharp.OpenMp.Entities/Release/net10.0/SampSharp.OpenMp.Entities.dll",
+            "build/bin/SampSharp.OpenMp.Core/Release/net10.0/SampSharp.OpenMp.Core.dll"
+          ]
+        }
+      ],
+      "dest": "obj/api-markdown",
+      "outputFormat": "markdown"
     }
   ],
   "build": {
     "content": [
       {
         "files": ["**/*.{md,yml}"],
-        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**", "tools/**", "AGENTS.md", "README.md"]
+        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**", "tools/**", "obj/**", "AGENTS.md", "README.md"]
       }
     ],
     "resource": [
