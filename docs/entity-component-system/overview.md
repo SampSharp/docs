@@ -1,6 +1,7 @@
 ---
 title: Entity-Component-System
 uid: ecs-overview
+description: "How entities, components, systems and events fit together."
 ---
 
 # Entity-Component-System

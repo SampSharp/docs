@@ -1,6 +1,7 @@
 ---
 title: Logging
 uid: logging
+description: "Log with ILogger<T>, set log levels and add logging providers."
 ---
 
 # Logging

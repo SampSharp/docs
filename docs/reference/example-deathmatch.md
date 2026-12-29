@@ -1,6 +1,7 @@
 ---
 title: Team Deathmatch
 uid: example-deathmatch
+description: "Tutorial: a team deathmatch with rounds and a score."
 ---
 
 # Team Deathmatch

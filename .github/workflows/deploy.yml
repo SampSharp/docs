@@ -22,13 +22,16 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Install DocFX
-        run: dotnet tool install -g docfx
+        run: dotnet tool restore
 
       - name: Build Libraries
         run: cd sampsharp-src && ./build.sh libraries
 
+      - name: Build DocFX plugin
+        run: dotnet build tools/SampSharp.Docs.Llms -c Release
+
       - name: Build documentation
-        run: docfx docfx.json
+        run: dotnet docfx docfx.json
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

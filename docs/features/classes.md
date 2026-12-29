@@ -1,6 +1,7 @@
 ---
 title: Class Selection and Spawning
 uid: classes
+description: "Add player classes, control class selection and spawning, or skip it."
 ---
 
 # Class Selection and Spawning

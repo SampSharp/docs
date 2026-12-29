@@ -1,6 +1,7 @@
 ---
 title: Actors
 uid: actors
+description: "Create actors: characters which stand in the world, with animations and damage."
 ---
 
 # Actors

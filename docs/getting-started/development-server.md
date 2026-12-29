@@ -1,6 +1,7 @@
 ---
 title: The Development Server
 uid: development-server
+description: "The open.mp server which runs your project: ports, extra files, hot reload, 32-bit and project properties."
 ---
 
 # The Development Server

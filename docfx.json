@@ -19,7 +19,7 @@
     "content": [
       {
         "files": ["**/*.{md,yml}"],
-        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**"]
+        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**", "tools/**", "AGENTS.md", "README.md"]
       }
     ],
     "resource": [
@@ -37,6 +37,7 @@
       "priority": 0.5,
       "changefreq": "weekly"
     },
+    "postProcessors": ["ExtractSearchIndex", "LlmsPostProcessor"],
     "globalMetadata": {
       "_appTitle": "SampSharp",
       "_appName": "SampSharp",

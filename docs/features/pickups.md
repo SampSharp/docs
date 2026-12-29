@@ -1,6 +1,7 @@
 ---
 title: Pickups
 uid: pickups
+description: "Create pickups for everyone or one player and handle picking them up."
 ---
 
 # Pickups

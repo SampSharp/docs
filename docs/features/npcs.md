@@ -1,6 +1,7 @@
 ---
 title: NPCs
 uid: npcs
+description: "Create NPCs and control their movement, combat, vehicles and recordings."
 ---
 
 # NPCs

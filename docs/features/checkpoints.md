@@ -1,6 +1,7 @@
 ---
 title: Checkpoints and Map Icons
 uid: checkpoints
+description: "Checkpoints, race checkpoints and map icons for a player."
 ---
 
 # Checkpoints and Map Icons

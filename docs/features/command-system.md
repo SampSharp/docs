@@ -1,6 +1,7 @@
 ---
 title: Command System
 uid: commands
+description: "Player and console commands with attributes: parameters, groups, aliases, permissions and custom parsers."
 ---
 
 # Command System

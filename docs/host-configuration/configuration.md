@@ -1,6 +1,7 @@
 ---
 title: Configuration
 uid: configuration
+description: "Read settings from config.json, appsettings.json and environment variables, and the sampsharp settings."
 ---
 
 # Configuration

@@ -1,6 +1,7 @@
 ---
 title: Systems
 uid: systems
+description: "Write systems with ISystem, register them and use dependency injection."
 ---
 
 # Systems

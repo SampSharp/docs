@@ -1,6 +1,7 @@
 ---
 title: Async and Threading
 uid: async
+description: "Use async and await, the main thread, and work on other threads."
 ---
 
 # Async and Threading

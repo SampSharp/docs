@@ -1,6 +1,7 @@
 ---
 title: Players
 uid: players
+description: "The Player component: finding players, handling their events and keeping state per player."
 ---
 
 # Players

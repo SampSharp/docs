@@ -1,6 +1,7 @@
 ---
 title: Menus
 uid: menus
+description: "Create GTA menus with one or two columns and handle the selection."
 ---
 
 # Menus

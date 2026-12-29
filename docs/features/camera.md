@@ -1,6 +1,7 @@
 ---
 title: Camera and Spectating
 uid: camera
+description: "Set a fixed or moving camera and let players spectate."
 ---
 
 # Camera and Spectating

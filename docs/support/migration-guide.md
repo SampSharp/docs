@@ -1,6 +1,7 @@
 ---
 title: Migrating from SA-MP to open.mp
 uid: migration-guide
+description: "Move a SampSharp v0.x gamemode for SA-MP to v1.x for open.mp."
 ---
 
 # Migrating from SA-MP to open.mp

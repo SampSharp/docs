@@ -1,6 +1,7 @@
 ---
 title: Vehicles
 uid: vehicles
+description: "Spawn vehicles, handle vehicle events and change vehicles."
 ---
 
 # Vehicles
