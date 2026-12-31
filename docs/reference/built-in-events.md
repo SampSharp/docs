@@ -23,6 +23,15 @@ This page lists every event SampSharp dispatches, organized by category. For an 
 | `OnGameModeInit()` | `void` | The gamemode has started. |
 | `OnGameModeExit()` | `void` | The gamemode is shutting down. |
 
+## Components
+
+| Signature | Returns | Description |
+|---|---|---|
+| `OnComponentAdded(Component)` | `void` | A component was added to an entity and initialized. |
+| `OnComponentDestroying(Component)` | `void` | A component is about to be destroyed. |
+
+The parameter can be any component type, and an optional second parameter receives the entity. `OnComponentDestroying` is not raised when open.mp destructs the native object itself. See [Component Lifecycle Events](xref:entities-components#component-lifecycle-events).
+
 ## Player Connection
 
 | Signature | Returns | Description |

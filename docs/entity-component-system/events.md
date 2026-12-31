@@ -35,7 +35,7 @@ public class PlayerSystem : ISystem
 ```
 
 > [!IMPORTANT]
-> A handler must declare **every** parameter of the event, in the order the event passes them. A handler with more or fewer event parameters is not called, and SampSharp logs an "argument count mismatch" error. Only services (see below) can be added freely. The <xref:built-in-events> page lists the parameters of every event.
+> A handler must declare **every** parameter of the event, in the order the event passes them. A handler with more or fewer event parameters is not called, and SampSharp logs an "argument count mismatch" error. Only services (see below) can be added freely. The exception is the optional second parameter of the [component lifecycle events](xref:entities-components#component-lifecycle-events). The <xref:built-in-events> page lists the parameters of every event.
 
 ### Custom Event Names
 
