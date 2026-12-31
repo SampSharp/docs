@@ -149,9 +149,9 @@ public class HudSystem : ISystem
     public void OnComponentDestroying(HudComponent hud)
     {
         // The text draw may already be gone, for example when the player disconnects
-        if (hud.TextDraw)
+        if (hud.TextDraw is { IsComponentAlive: true } textDraw)
         {
-            hud.TextDraw.DestroyEntity();
+            textDraw.DestroyEntity();
         }
     }
 }
