@@ -113,6 +113,69 @@ You can also destroy a single component:
 component.Destroy();
 ```
 
+## Component Lifecycle Events
+
+A component can react to its own lifetime by overriding `OnInitializeComponent` and `OnDestroyComponent`. To react to it from a system, which can also use services, handle these [events](xref:events):
+
+| Event | When it is raised |
+|---|---|
+| `OnComponentAdded` | A component was added to an entity, after its `OnInitializeComponent` |
+| `OnComponentDestroying` | A component is about to be destroyed, before its `OnDestroyComponent`, so it can still be used |
+
+The type of the first parameter selects which components the handler receives: those of that type or a type derived from it. Declare it as <xref:SampSharp.Entities.Component> to receive every component. The events are also raised for built-in components, such as <xref:SampSharp.Entities.SAMP.Player> and <xref:SampSharp.Entities.SAMP.Vehicle>.
+
+This example shows a text draw to a player for as long as they have a `HudComponent`:
+
+```csharp
+using System.Numerics;
+using SampSharp.Entities;
+using SampSharp.Entities.SAMP;
+
+public class HudComponent : Component
+{
+    public PlayerTextDraw? TextDraw { get; set; }
+}
+
+public class HudSystem : ISystem
+{
+    [Event]
+    public void OnComponentAdded(HudComponent hud, Player player, IWorldService worldService)
+    {
+        hud.TextDraw = worldService.CreatePlayerTextDraw(player, new Vector2(20, 400), "Welcome");
+        hud.TextDraw.Show();
+    }
+
+    [Event]
+    public void OnComponentDestroying(HudComponent hud)
+    {
+        // The text draw may already be gone, for example when the player disconnects
+        if (hud.TextDraw)
+        {
+            hud.TextDraw.DestroyEntity();
+        }
+    }
+}
+```
+
+Adding and destroying the component runs these handlers:
+
+```csharp
+var hud = player.AddComponent<HudComponent>(); // shows the text draw
+hud.Destroy(); // removes it
+```
+
+The second parameter is optional and receives the entity the component is attached to. Declare it as an <xref:SampSharp.Entities.EntityId>, or as one of the components of that entity, such as `Player` in the example above. If the entity has no component of that type, the handler is not called. Any further parameters are [services](xref:events#dependency-injection-in-event-handlers).
+
+Destroying a component from your game mode and a player disconnecting both raise `OnComponentDestroying`.
+
+> [!IMPORTANT]
+> `OnComponentDestroying` is not raised when open.mp destructs a native object itself, because the object cannot be used safely at that point. This happens when another server component releases the object, and for most objects when the server shuts down. `OnDestroyComponent` still runs, so do not rely on the event for work which must always happen.
+
+When an entity is destroyed, its child entities are destroyed before its own components. A player text draw is a child of its player, which is why the example checks that it is still alive.
+
+> [!NOTE]
+> A component which destroys itself in `OnInitializeComponent` raises neither event. The events are raised by the entity manager of SampSharp; a custom <xref:SampSharp.Entities.IEntityManager> implementation does not raise them.
+
 ## Component Liveness
 
 Once a component is destroyed — directly via `Destroy()`, indirectly via `DestroyEntity()`, or when its underlying game object goes away (for example, when a player disconnects) — the C# object remains in memory until the garbage collector reclaims it, but calling methods or accessing properties that touch the underlying native handle will throw `ObjectDisposedException`.
@@ -130,7 +193,7 @@ public async Task OnPlayerConnect(Player player)
 }
 ```
 
-Every component is implicitly truthy when alive and falsy when destroyed or `null`, so `if (component)` is enough. The underlying flag is also exposed as `component.IsComponentAlive` if you need to read it explicitly. Inside `OnDestroyComponent`, the related `IsDestroying` property is `true` — useful for distinguishing the destruction pass from normal operation.
+Every component is implicitly truthy when alive and falsy when destroyed or `null`, so `if (component)` is enough. The underlying flag is also exposed as `component.IsComponentAlive` if you need to read it explicitly. Inside `OnDestroyComponent` and `OnComponentDestroying` handlers, the related `IsDestroying` property is `true` — useful for distinguishing the destruction pass from normal operation.
 
 ## Working with Components from a Component
 
