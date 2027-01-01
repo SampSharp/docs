@@ -7,3 +7,13 @@ items:
   - href: streaming/visibility.md
   - href: streaming/events.md
   - href: streaming/configuration.md
+- name: User Interfaces
+  href: ui/overview.md
+  items:
+  - href: ui/views.md
+  - href: ui/models.md
+  - href: ui/shared-views.md
+  - href: ui/view-files.md
+  - href: ui/editor.md
+  - href: ui/editor-elements.md
+  - href: ui/editor-components.md

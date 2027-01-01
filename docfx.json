@@ -23,6 +23,13 @@
             "build/bin/SampSharp.OpenMp.Extensions.Streaming.Checkpoints/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Checkpoints.dll",
             "build/bin/SampSharp.OpenMp.Extensions.Streaming.MapIcons/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.MapIcons.dll"
           ]
+        },
+        {
+          "src": "extensions-src/ui",
+          "files": [
+            "build/bin/SampSharp.OpenMp.Extensions.UI/Release/net10.0/SampSharp.OpenMp.Extensions.UI.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.UI.Editor/Release/net10.0/SampSharp.OpenMp.Extensions.UI.Editor.dll"
+          ]
         }
       ],
       "dest": "api"
@@ -48,6 +55,13 @@
             "build/bin/SampSharp.OpenMp.Extensions.Streaming.TextLabels/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.TextLabels.dll",
             "build/bin/SampSharp.OpenMp.Extensions.Streaming.Checkpoints/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Checkpoints.dll",
             "build/bin/SampSharp.OpenMp.Extensions.Streaming.MapIcons/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.MapIcons.dll"
+          ]
+        },
+        {
+          "src": "extensions-src/ui",
+          "files": [
+            "build/bin/SampSharp.OpenMp.Extensions.UI/Release/net10.0/SampSharp.OpenMp.Extensions.UI.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.UI.Editor/Release/net10.0/SampSharp.OpenMp.Extensions.UI.Editor.dll"
           ]
         }
       ],

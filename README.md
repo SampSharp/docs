@@ -31,6 +31,7 @@ This repository contains the source files for the SampSharp documentation. The s
    ```bash
    cd sampsharp-src && ./build.sh libraries && cd ..
    cd extensions-src/streaming && ./build.sh build && cd ../..
+   cd extensions-src/ui && ./build.sh build && cd ../..
    ```
 
 4. Build the DocFX plugin in `tools/`:

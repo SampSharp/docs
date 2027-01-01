@@ -28,7 +28,9 @@ jobs:
         run: cd sampsharp-src && ./build.sh libraries
 
       - name: Build Extensions
-        run: cd extensions-src/streaming && ./build.sh build
+        run: |
+          (cd extensions-src/streaming && ./build.sh build)
+          (cd extensions-src/ui && ./build.sh build)
 
       - name: Build DocFX plugin
         run: dotnet build tools/SampSharp.Docs.Llms -c Release
