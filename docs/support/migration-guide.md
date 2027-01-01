@@ -141,7 +141,7 @@ public class Startup : IEcsStartup
 | `EnableRconCommands()` | `context.UseEntities().UseConsoleCommands()` |
 | `UseMiddleware(...)`, `EnableEventScope(...)` | Unchanged. |
 | `GameModeBuilder.RedirectConsoleOutput()` | `context.UseOpenMpLogger()`, or use `ILogger<T>` (see <xref:logging>). |
-| `GameModeBuilder.UseEncodingCodePage(...)` | No equivalent: strings are exchanged with the server as UTF-8. |
+| `GameModeBuilder.UseEncodingCodePage(...)` | `StringViewMarshaller.Encoding`, see <xref:text-encoding>. The default is UTF-8. |
 
 See <xref:startup> for everything the host builder can do.
 

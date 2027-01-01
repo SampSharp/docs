@@ -20,6 +20,7 @@ items:
 - href: features/pickups.md
 - href: features/players.md
 - href: features/text-draws.md
+- href: features/text-encoding.md
 - href: features/timers.md
 - href: features/vehicles.md
 - name: Reference
