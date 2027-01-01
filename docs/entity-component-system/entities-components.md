@@ -113,6 +113,19 @@ You can also destroy a single component:
 component.Destroy();
 ```
 
+## Finding Components
+
+<xref:SampSharp.Entities.IEntityManager.GetComponents*> returns the components of a type as an array. To go through them without copying them into an array, for example in a timer which runs often, use <xref:SampSharp.Entities.IEntityManager.EnumerateComponents*>:
+
+```csharp
+foreach (var player in entityManager.EnumerateComponents<Player>())
+{
+    player.GiveMoney(1);
+}
+```
+
+The result is a live view. You can add and destroy components while you go through it: those which are destroyed before they are reached are skipped, and those which are added are not included.
+
 ## Component Lifecycle Events
 
 A component can react to its own lifetime by overriding `OnInitializeComponent` and `OnDestroyComponent`. To react to it from a system, which can also use services, handle these [events](xref:events):

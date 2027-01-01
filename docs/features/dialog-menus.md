@@ -164,6 +164,22 @@ var pinDialog = new InputDialog
 };
 ```
 
+### Dialog IDs
+
+Each dialog which you show gets its own ID, so an input field starts empty and a late response to an earlier dialog is ignored. A client remembers the text of an input field by the ID of the dialog. To keep what the player typed the previous time, give the dialog a fixed <xref:SampSharp.Entities.SAMP.InputDialog.DialogId>, from 0 to 32767:
+
+```csharp
+var dialog = new InputDialog
+{
+    DialogId = 100,
+    Caption = "Search",
+    Content = "Enter a player name:",
+    Button1 = "Search"
+};
+```
+
+The generated IDs start at 10000, so choose a fixed ID below that.
+
 ### List dialogs
 
 A list dialog shows a scrollable list of rows. Each row can carry a `Tag` — an arbitrary object — that is returned in the response so you can associate data without index arithmetic.
