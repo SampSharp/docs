@@ -45,10 +45,10 @@ To convert your existing project instead:
    </Project>
    ```
 
-2. Remove the `SampSharp.*` 0.x package references and add `SampSharp.Sdk`. While v1.x is in prerelease, include `--prerelease`:
+2. Remove the `SampSharp.*` 0.x package references and add `SampSharp.Sdk`:
 
    ```bash
-   dotnet add package SampSharp.Sdk --prerelease
+   dotnet add package SampSharp.Sdk
    ```
 
 3. Delete your `Main` method. The entry point is generated from your startup class.

@@ -331,7 +331,7 @@ public void BanCommand(Player player, Player target)
 
 Implement <xref:SampSharp.Entities.SAMP.Commands.IPermissionChecker> to define custom permission logic for player commands. Without a permission checker, every command is allowed.
 
-A checker returns `true` to allow a command, `false` to deny it, or `null` if it has no opinion about the command.
+A checker returns `true` to allow a command, `false` to deny it, or `null` if it has no opinion about the command. Permissions are also checked when a player enters invalid arguments, so a player does not see the usage of a command which they may not use.
 
 ```csharp
 public class MyPermissionChecker : IPermissionChecker

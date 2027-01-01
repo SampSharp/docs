@@ -28,6 +28,10 @@ When you call `UseEntities()`, SampSharp configures logging with:
 
 You can layer additional providers (Serilog, console, file, …) on top via `ConfigureLogging` on the host builder.
 
+## Logging from other threads
+
+You can log from any thread. open.mp can only write its log on the main thread, so a line from another thread is queued and written on the next server tick. It can therefore appear after lines which the main thread logged later, and it is lost if the process crashes before that tick.
+
 ## Configuring log levels
 
 Set log levels in `appsettings.json` using the standard `Logging:LogLevel` schema:

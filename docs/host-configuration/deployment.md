@@ -26,8 +26,7 @@ The [development server](xref:development-server) is meant for your own machine.
 
 The image `ghcr.io/ikkentim/sampsharp` contains the x64 open.mp server with its components and the SampSharp component, for `linux/amd64`. It contains no .NET runtime: your image adds the version your gamemode targets.
 
-> [!NOTE]
-> Images are published together with SampSharp releases, starting with the release after `1.0.0-prerelease2`.
+Images are published together with SampSharp releases.
 
 Put this `Dockerfile` next to your project, and replace `<version>` with the version of your `SampSharp.Sdk` package:
 
@@ -116,4 +115,4 @@ The image runs as `root` by default. To run as the unprivileged `app` user, add 
 |---|---|
 | `<version>` | A SampSharp release, with the newest open.mp it was built with |
 | `<version>-openmp<openmp version>` | A SampSharp release with a specific open.mp version |
-| `<major>.<minor>`, `latest` | The newest stable release (not published for prereleases) |
+| `<major>.<minor>`, `latest` | The newest stable release |

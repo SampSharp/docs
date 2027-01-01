@@ -17,7 +17,7 @@ If they are not compatible, the server stops while loading your gamemode with th
 SampSharp version mismatch. The SampSharp open.mp component does not support SampSharp.OpenMp.Core v1.0.0.
 ```
 
-To fix it, use the component and the `SampSharp.Sdk` package of the **same release**, including the same prerelease. The version number in the message does not include the prerelease, so check your package reference as described below.
+To fix it, use the component and the `SampSharp.Sdk` package of the **same release**.
 
 ## Find Your Versions
 
@@ -25,12 +25,6 @@ For the package, run this in your project directory:
 
 ```bash
 dotnet list package
-```
-
-For the component, look at the server log. A prerelease component prints its version while loading:
-
-```text
-SampSharp - Version: 1.0.0 prerelease 2
 ```
 
 If you are not sure which component the server has, replace it with the one of the release which matches your package.

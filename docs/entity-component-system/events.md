@@ -179,6 +179,29 @@ public class LoggingSystem : ISystem
 }
 ```
 
+### Events which are raised often
+
+`Invoke` and `InvokeAs` take their arguments as `object`, so each value type, such as an `EntityId`, a number or a `Vector3`, is boxed on every call. For an event which is raised often, such as on every player update, pass the arguments as a value tuple to <xref:SampSharp.Entities.IEventDispatcher.InvokeUnboxed*> or <xref:SampSharp.Entities.IEventDispatcher.InvokeAsUnboxed*>:
+
+```csharp
+// player and vehicle are EntityId values
+dispatcher.InvokeUnboxed("OnPlayerFuelChange", (player, vehicle, fuel));
+
+// With a result: the second argument is the default value
+var allow = dispatcher.InvokeAsUnboxed("OnPlayerRefuel", true, (player, vehicle));
+
+// A single argument needs ValueTuple.Create
+dispatcher.InvokeUnboxed("OnVehicleRefueled", ValueTuple.Create(vehicle));
+```
+
+Handlers look the same as those of other events.
+
+- The tuple holds at most seven arguments.
+- A `bool` result does not allocate. A result of another value type is boxed.
+- The arguments are still boxed if the event has [middleware](#event-middleware), or if a parameter of a handler has another type than the argument, such as `int` for a `byte`.
+
+If you implement <xref:SampSharp.Entities.IEventDispatcher> yourself, for example to wrap the built-in dispatcher, your class needs both methods.
+
 ## Event Middleware
 
 Middleware allows you to intercept and modify event handling behavior. Middleware works like a pipeline where each middleware component can execute code before and after event handlers run, so you can inspect events, modify their context, or apply logic uniformly across many events.
