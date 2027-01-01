@@ -14,7 +14,7 @@ The client shows text with the code page of the player's Windows installation. C
 
 ## Using a code page
 
-Set the encoding once, when your gamemode starts. This example uses Windows-1251, for Cyrillic text:
+Set the encoding once, with `UseEncoding` when your gamemode starts. This example uses Windows-1251, for Cyrillic text:
 
 ```csharp
 using System.Text;
@@ -28,7 +28,10 @@ public class Startup : IEcsStartup
 {
     public void Initialize(IStartupContext context)
     {
-        context.UseEntities();
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+        context.UseEncoding(Encoding.GetEncoding(1251))
+            .UseEntities();
     }
 
     public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
@@ -37,8 +40,6 @@ public class Startup : IEcsStartup
 
     public void Configure(IEcsBuilder builder)
     {
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        StringViewMarshaller.Encoding = Encoding.GetEncoding(1251);
     }
 }
 ```
@@ -47,10 +48,10 @@ Code pages such as Windows-1251 are only available after you register <xref:Syst
 
 ## Using another encoding for a while
 
-`StringViewMarshaller.BeginScope` overrides the encoding until you dispose the scope which it returns:
+`EncodingScope.Begin` overrides the encoding until you dispose the scope which it returns:
 
 ```csharp
-using (StringViewMarshaller.BeginScope(Encoding.GetEncoding(1251)))
+using (EncodingScope.Begin(Encoding.GetEncoding(1251)))
 {
     player.SendClientMessage("Привет");
 }
