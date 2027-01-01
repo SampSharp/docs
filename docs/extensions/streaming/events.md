@@ -29,7 +29,7 @@ Handle these [events](xref:events) with an `[Event]` method in a system, like th
 
 ## Stream Events
 
-`OnDynamicStreamIn` and `OnDynamicStreamOut` are raised for every type of item except areas. Ask for <xref:SampSharp.Entities.SAMP.Streaming.StreamedComponent> to receive all of them, or for one type to receive only that type:
+`OnDynamicStreamIn` and `OnDynamicStreamOut` are raised for every type of item except areas. Ask for <xref:SampSharp.Entities.Extensions.Streaming.StreamedComponent> to receive all of them, or for one type to receive only that type:
 
 ```csharp
 [Event]
