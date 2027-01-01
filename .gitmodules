@@ -1,3 +1,6 @@
 [submodule "sampsharp-src"]
 	path = sampsharp-src
 	url = https://github.com/ikkentim/sampsharp.git
+[submodule "extensions-src/streaming"]
+	path = extensions-src/streaming
+	url = https://github.com/SampSharp/streaming.git

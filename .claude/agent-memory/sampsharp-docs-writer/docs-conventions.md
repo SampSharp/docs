@@ -38,3 +38,17 @@ metadata:
 - Key rule: prefer `<xref:uid>` syntax; use `[text](xref:uid)` only for custom link text
 - UID for conceptual docs comes from YAML frontmatter `uid:` field
 - UID for API docs is the fully-qualified type/member name
+
+## Extension documentation
+
+`docs/extensions/streaming/` is the blueprint for the docs of every SampSharp extension.
+
+- One entry per extension in `docs/extensions/toc.yml`: the overview page, with its topic pages nested below it
+- Folder `docs/extensions/<name>/`; uid `<name>` for the overview and `<name>-<topic>` for the other pages
+- `overview.md`, titled after the extension: what it does, source link, required SampSharp version, packages table, installation, first example, "In This Section"
+- Topic pages named after what the user wants to do, not one page per package
+- `events.md`: one table of every event (Signature, Returns, Description)
+- `configuration.md`: how it behaves, options with defaults, limits
+- Add the extension to the API reference: submodule `extensions-src/<name>` pinned to the released tag, its DLLs in **both** `metadata` entries of `docfx.json`, and a build step in `deploy.yml` and `validate.yml`
+- Link extension types with xref, like SampSharp types
+- Check every claim and example against the released tag of the extension
