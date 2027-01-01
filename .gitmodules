@@ -4,3 +4,6 @@
 [submodule "extensions-src/streaming"]
 	path = extensions-src/streaming
 	url = https://github.com/SampSharp/streaming.git
+[submodule "extensions-src/ui"]
+	path = extensions-src/ui
+	url = https://github.com/SampSharp/ui.git
