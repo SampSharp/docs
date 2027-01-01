@@ -20,16 +20,17 @@ This repository contains the source files for the SampSharp documentation. The s
    dotnet tool restore
    ```
 
-2. Fetch the SampSharp sources (used to generate the API reference):
+2. Fetch the sources of SampSharp and its extensions (used to generate the API reference):
 
    ```bash
    git submodule update --init
    ```
 
-3. Build the SampSharp libraries (use `build.cmd` on Windows):
+3. Build the SampSharp libraries and the extensions (use `build.cmd` on Windows):
 
    ```bash
    cd sampsharp-src && ./build.sh libraries && cd ..
+   cd extensions-src/streaming && ./build.sh build && cd ../..
    ```
 
 4. Build the DocFX plugin in `tools/`:
@@ -57,6 +58,7 @@ All documentation is written in Markdown in the `docs/` folder. For Markdown syn
 1. Create a new `.md` file in the appropriate folder under `docs/`:
    - `docs/entity-component-system/` - ECS concepts and architecture fundamentals
    - `docs/features/` - Feature-specific guides
+   - `docs/extensions/` - Guides for the SampSharp extensions, one folder per extension
    - `docs/reference/` - Reference material
    - `docs/support/` - Support content (troubleshooting, migration guides)
 

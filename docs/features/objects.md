@@ -30,7 +30,7 @@ The returned component is of type <xref:SampSharp.Entities.SAMP.GlobalObject> (n
 See <xref:SampSharp.Entities.SAMP.IWorldService> for all available parameters.
 
 > [!NOTE]
-> The base game has a hard cap of 1000 simultaneous global objects (`MAX_OBJECTS`). If you regularly need more, scope objects per player with `CreatePlayerObject` (also 1000 per player) or look into a streamer plugin.
+> The base game has a hard cap of 1000 simultaneous global objects (`MAX_OBJECTS`). If you regularly need more, scope objects per player with `CreatePlayerObject` (also 1000 per player) or use the [streaming extension](xref:streaming).
 
 ## Player Objects
 

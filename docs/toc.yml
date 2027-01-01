@@ -23,6 +23,8 @@ items:
 - href: features/text-encoding.md
 - href: features/timers.md
 - href: features/vehicles.md
+- name: Extensions
+  href: extensions/toc.yml
 - name: Reference
   href: reference/toc.yml
 - name: Support

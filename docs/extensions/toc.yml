@@ -1,0 +1,9 @@
+items:
+- name: Streaming
+  href: streaming/overview.md
+  items:
+  - href: streaming/items.md
+  - href: streaming/areas.md
+  - href: streaming/visibility.md
+  - href: streaming/events.md
+  - href: streaming/configuration.md

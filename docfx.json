@@ -10,6 +10,19 @@
             "build/bin/SampSharp.OpenMp.Entities/Release/net10.0/SampSharp.OpenMp.Entities.dll",
             "build/bin/SampSharp.OpenMp.Core/Release/net10.0/SampSharp.OpenMp.Core.dll"
           ]
+        },
+        {
+          "src": "extensions-src/streaming",
+          "files": [
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Objects/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Objects.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Actors/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Actors.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Areas/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Areas.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Pickups/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Pickups.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.TextLabels/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.TextLabels.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Checkpoints/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Checkpoints.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.MapIcons/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.MapIcons.dll"
+          ]
         }
       ],
       "dest": "api"
@@ -23,6 +36,19 @@
             "build/bin/SampSharp.OpenMp.Entities/Release/net10.0/SampSharp.OpenMp.Entities.dll",
             "build/bin/SampSharp.OpenMp.Core/Release/net10.0/SampSharp.OpenMp.Core.dll"
           ]
+        },
+        {
+          "src": "extensions-src/streaming",
+          "files": [
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Objects/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Objects.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Actors/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Actors.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Areas/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Areas.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Pickups/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Pickups.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.TextLabels/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.TextLabels.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.Checkpoints/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.Checkpoints.dll",
+            "build/bin/SampSharp.OpenMp.Extensions.Streaming.MapIcons/Release/net10.0/SampSharp.OpenMp.Extensions.Streaming.MapIcons.dll"
+          ]
         }
       ],
       "dest": "obj/api-markdown",
@@ -33,7 +59,7 @@
     "content": [
       {
         "files": ["**/*.{md,yml}"],
-        "exclude": ["_site/**", "sampsharp-src/**", ".claude/**", ".github/**", "tools/**", "obj/**", "AGENTS.md", "README.md"]
+        "exclude": ["_site/**", "sampsharp-src/**", "extensions-src/**", ".claude/**", ".github/**", "tools/**", "obj/**", "AGENTS.md", "README.md"]
       }
     ],
     "resource": [
