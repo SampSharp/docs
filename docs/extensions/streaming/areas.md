@@ -10,7 +10,7 @@ An area is an invisible shape which raises an event when a player enters or leav
 
 ## Creating Areas
 
-<xref:SampSharp.Entities.SAMP.Streaming.IDynamicAreaService> creates these shapes:
+<xref:SampSharp.Entities.Extensions.Streaming.IDynamicAreaService> creates these shapes:
 
 | Method | Shape |
 |---|---|
@@ -48,11 +48,11 @@ Areas are checked on every update which a player sends, and at least every `Upda
 
 `IsPlayerInArea`, `GetAreas` and `GetPlayers` tell who is in which area. They answer from the last check.
 
-Every <xref:SampSharp.Entities.SAMP.Streaming.DynamicArea> has a `Position` and can be [attached](xref:streaming-visibility#attaching-items) to a player, vehicle or item. `Contains(point)` takes this into account.
+Every <xref:SampSharp.Entities.Extensions.Streaming.DynamicArea> has a `Position` and can be [attached](xref:streaming-visibility#attaching-items) to a player, vehicle or item. `Contains(point)` takes this into account.
 
 ## Limiting Items to an Area
 
-Set the <xref:SampSharp.Entities.SAMP.Streaming.StreamedComponent.Area> of an item to only stream it to players inside that area. Use this for the furniture of a building, which would otherwise be visible through its walls. One area can be used for many items.
+Set the <xref:SampSharp.Entities.Extensions.Streaming.StreamedComponent.Area> of an item to only stream it to players inside that area. Use this for the furniture of a building, which would otherwise be visible through its walls. One area can be used for many items.
 
 ```csharp
 [Event]

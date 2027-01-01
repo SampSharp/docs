@@ -14,7 +14,7 @@ description: "How the streamer chooses what a player gets, and the options and l
 - When more is in range than the limit of a type, a higher `Priority` wins, then the shortest distance.
 - NPCs get nothing. Spectating players stream around their camera; areas are tested at the player position.
 
-After a teleport, update a player immediately with <xref:SampSharp.Entities.SAMP.Streaming.IStreamingService>. Actors and pickups, which exist once for all players, follow at the next update interval.
+After a teleport, update a player immediately with <xref:SampSharp.Entities.Extensions.Streaming.IStreamingService>. Actors and pickups, which exist once for all players, follow at the next update interval.
 
 ```csharp
 player.Position = new Vector3(100, 200, 10);
@@ -23,7 +23,7 @@ streaming.Update(player);
 
 ## General Options
 
-Configure <xref:SampSharp.Entities.SAMP.Streaming.StreamingOptions> in `ConfigureServices`:
+Configure <xref:SampSharp.Entities.Extensions.Streaming.StreamingOptions> in `ConfigureServices`:
 
 ```csharp
 public void ConfigureServices(IServiceCollection services, IConfiguration configuration)

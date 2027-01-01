@@ -34,9 +34,9 @@ public void OnGameModeInit(IDynamicObjectService objects)
 }
 ```
 
-A <xref:SampSharp.Entities.SAMP.Streaming.DynamicObject> can be moved with `Move` and `Stop`, textured with `SetMaterial` and `SetMaterialText`, and have its camera collision turned off with `HasCameraCollision`. These apply every time the object is streamed in.
+A <xref:SampSharp.Entities.Extensions.Streaming.DynamicObject> can be moved with `Move` and `Stop`, textured with `SetMaterial` and `SetMaterialText`, and have its camera collision turned off with `HasCameraCollision`. These apply every time the object is streamed in.
 
-<xref:SampSharp.Entities.SAMP.Streaming.IDynamicObjectService> also lets a player edit an object or attach their camera to it with `Edit` and `AttachCamera`. The object stays streamed in meanwhile. The result of editing is not applied by itself, see <xref:streaming-events>.
+<xref:SampSharp.Entities.Extensions.Streaming.IDynamicObjectService> also lets a player edit an object or attach their camera to it with `Edit` and `AttachCamera`. The object stays streamed in meanwhile. The result of editing is not applied by itself, see <xref:streaming-events>.
 
 ## Actors
 
@@ -50,7 +50,7 @@ public void OnGameModeInit(IDynamicActorService actors)
 }
 ```
 
-A <xref:SampSharp.Entities.SAMP.Streaming.DynamicActor> is shared by all players and exists while at least one player is near it. It is invulnerable unless you set `IsInvulnerable` to `false`, and is in one virtual world.
+A <xref:SampSharp.Entities.Extensions.Streaming.DynamicActor> is shared by all players and exists while at least one player is near it. It is invulnerable unless you set `IsInvulnerable` to `false`, and is in one virtual world.
 
 > [!NOTE]
 > open.mp shows actors to players at its own pace, set by `network.stream_rate` (1 second by default), and only within its own stream radius. A player who may not see an actor does not get it, but open.mp still counts it as streamed in for them: `Actor.IsStreamedIn` is `true` and it counts towards the limit of actors per player.
@@ -65,7 +65,7 @@ public void OnGameModeInit(IDynamicPickupService pickups)
 }
 ```
 
-A <xref:SampSharp.Entities.SAMP.Streaming.DynamicPickup> exists once for all players. It is hidden from players who may not see it, and open.mp only shows it within its own stream radius.
+A <xref:SampSharp.Entities.Extensions.Streaming.DynamicPickup> exists once for all players. It is hidden from players who may not see it, and open.mp only shows it within its own stream radius.
 
 ## 3D Text Labels
 
@@ -77,7 +77,7 @@ public void OnGameModeInit(IDynamicTextLabelService labels)
 }
 ```
 
-The stream distance of a <xref:SampSharp.Entities.SAMP.Streaming.DynamicTextLabel> is its draw distance unless you give one.
+The stream distance of a <xref:SampSharp.Entities.Extensions.Streaming.DynamicTextLabel> is its draw distance unless you give one.
 
 ## Checkpoints
 
@@ -92,7 +92,7 @@ public void OnGameModeInit(IDynamicCheckpointService checkpoints)
 }
 ```
 
-A player has one <xref:SampSharp.Entities.SAMP.Streaming.DynamicCheckpoint> and one <xref:SampSharp.Entities.SAMP.Streaming.DynamicRaceCheckpoint> at a time: the one with the highest priority, then the nearest.
+A player has one <xref:SampSharp.Entities.Extensions.Streaming.DynamicCheckpoint> and one <xref:SampSharp.Entities.Extensions.Streaming.DynamicRaceCheckpoint> at a time: the one with the highest priority, then the nearest.
 
 > [!WARNING]
 > The streamer uses these two checkpoints of a player to show yours. While you use dynamic checkpoints, do not call <xref:SampSharp.Entities.SAMP.Player.SetCheckpoint*>, <xref:SampSharp.Entities.SAMP.Player.SetRaceCheckpoint*>, <xref:SampSharp.Entities.SAMP.Player.DisableCheckpoint*> or <xref:SampSharp.Entities.SAMP.Player.DisableRaceCheckpoint*> yourself: you and the streamer would overwrite or remove each other's checkpoints. Create every checkpoint with `IDynamicCheckpointService` instead.
@@ -107,7 +107,7 @@ public void OnGameModeInit(IDynamicMapIconService icons)
 }
 ```
 
-The game shows at most 100 map icons to a player, numbered 0 to 99. By default, the streamer uses all of these numbers for your <xref:SampSharp.Entities.SAMP.Streaming.DynamicMapIcon> items. If you also set icons yourself with <xref:SampSharp.Entities.SAMP.Player.SetMapIcon*>, keep some numbers free for them with the [map icon options](xref:streaming-configuration#defaults). With this setup, the streamer uses 10 to 99 and you can use 0 to 9:
+The game shows at most 100 map icons to a player, numbered 0 to 99. By default, the streamer uses all of these numbers for your <xref:SampSharp.Entities.Extensions.Streaming.DynamicMapIcon> items. If you also set icons yourself with <xref:SampSharp.Entities.SAMP.Player.SetMapIcon*>, keep some numbers free for them with the [map icon options](xref:streaming-configuration#defaults). With this setup, the streamer uses 10 to 99 and you can use 0 to 9:
 
 ```csharp
 context.UseEntities()

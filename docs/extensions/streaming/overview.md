@@ -19,13 +19,13 @@ Add the packages for the types you use. Each of them brings in the base package,
 
 | Package | Enable with | Create with |
 |---|---|---|
-| `SampSharp.OpenMp.Extensions.Streaming.Objects` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicObjectExtensions.UseDynamicObjects*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicObjectService> |
-| `SampSharp.OpenMp.Extensions.Streaming.Actors` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicActorExtensions.UseDynamicActors*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicActorService> |
-| `SampSharp.OpenMp.Extensions.Streaming.Areas` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicAreaExtensions.UseDynamicAreas*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicAreaService> |
-| `SampSharp.OpenMp.Extensions.Streaming.Pickups` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicPickupExtensions.UseDynamicPickups*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicPickupService> |
-| `SampSharp.OpenMp.Extensions.Streaming.TextLabels` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicTextLabelExtensions.UseDynamicTextLabels*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicTextLabelService> |
-| `SampSharp.OpenMp.Extensions.Streaming.Checkpoints` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicCheckpointExtensions.UseDynamicCheckpoints*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicCheckpointService> |
-| `SampSharp.OpenMp.Extensions.Streaming.MapIcons` | <xref:SampSharp.Entities.SAMP.Streaming.DynamicMapIconExtensions.UseDynamicMapIcons*> | <xref:SampSharp.Entities.SAMP.Streaming.IDynamicMapIconService> |
+| `SampSharp.OpenMp.Extensions.Streaming.Objects` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicObjectExtensions.UseDynamicObjects*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicObjectService> |
+| `SampSharp.OpenMp.Extensions.Streaming.Actors` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicActorExtensions.UseDynamicActors*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicActorService> |
+| `SampSharp.OpenMp.Extensions.Streaming.Areas` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicAreaExtensions.UseDynamicAreas*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicAreaService> |
+| `SampSharp.OpenMp.Extensions.Streaming.Pickups` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicPickupExtensions.UseDynamicPickups*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicPickupService> |
+| `SampSharp.OpenMp.Extensions.Streaming.TextLabels` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicTextLabelExtensions.UseDynamicTextLabels*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicTextLabelService> |
+| `SampSharp.OpenMp.Extensions.Streaming.Checkpoints` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicCheckpointExtensions.UseDynamicCheckpoints*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicCheckpointService> |
+| `SampSharp.OpenMp.Extensions.Streaming.MapIcons` | <xref:SampSharp.Entities.Extensions.Streaming.DynamicMapIconExtensions.UseDynamicMapIcons*> | <xref:SampSharp.Entities.Extensions.Streaming.IDynamicMapIconService> |
 
 ## Installation
 
@@ -38,7 +38,7 @@ dotnet add package SampSharp.OpenMp.Extensions.Streaming.Objects --prerelease
 Enable each type in your `Startup` class:
 
 ```csharp
-using SampSharp.Entities.SAMP.Streaming;
+using SampSharp.Entities.Extensions.Streaming;
 
 public void Initialize(IStartupContext context)
 {
@@ -47,7 +47,7 @@ public void Initialize(IStartupContext context)
 }
 ```
 
-All types of the extension are in the `SampSharp.Entities.SAMP.Streaming` namespace.
+All types of the extension are in the `SampSharp.Entities.Extensions.Streaming` namespace.
 
 ## Your First Streamed Object
 

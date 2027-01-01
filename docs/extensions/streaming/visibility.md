@@ -6,7 +6,7 @@ description: "Choose which players get a streamed item, and attach items to play
 
 # Visibility and Attachments
 
-The members on this page are on <xref:SampSharp.Entities.SAMP.Streaming.StreamedComponent>, the base of every streamed item, including areas. For an area they decide who triggers it.
+The members on this page are on <xref:SampSharp.Entities.Extensions.Streaming.StreamedComponent>, the base of every streamed item, including areas. For an area they decide who triggers it.
 
 ## Choosing Players
 
