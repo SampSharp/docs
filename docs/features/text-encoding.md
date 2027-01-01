@@ -44,7 +44,7 @@ public class Startup : IEcsStartup
 }
 ```
 
-Code pages such as Windows-1251 are only available after you register <xref:System.Text.CodePagesEncodingProvider>. Use an encoding which is compatible with ASCII. UTF-16 and UTF-32 don't work.
+Code pages such as Windows-1251 are only available after you register [`CodePagesEncodingProvider`](https://learn.microsoft.com/dotnet/api/system.text.codepagesencodingprovider). Use an encoding which is compatible with ASCII. UTF-16 and UTF-32 don't work.
 
 ## Using another encoding for a while
 
